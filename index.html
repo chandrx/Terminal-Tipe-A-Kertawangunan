@@ -3,1751 +3,2000 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portal Panduan & Informasi Digital Terminal Ancaran (Terminal Tipe A Kertawangunan), Kuningan</title>
-
-  <!-- Google Fonts: Plus Jakarta Sans (Judul) & Inter (Isi Teks) -->
+  <title>Terminal Tipe A Kertawangunan (Ancaran) — Portal Informasi & Panduan Digital</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            navy: {
-              900: '#0F294A',
-              800: '#1E3A8A'
-            },
-            gold: {
-              500: '#F59E0B',
-              400: '#FACC15'
-            },
-            canvas: '#F8FAFC',
-            surface: '#FFFFFF',
-            charcoal: '#1E293B',
-            muted: '#475569'
-          },
-          fontFamily: {
-            display: ['"Plus Jakarta Sans"', 'sans-serif'],
-            sans: ['"Inter"', 'sans-serif']
-          }
-        }
-      }
-    };
-  </script>
-
   <style>
-    /* =====================================================================
-       1. ANTI-OVERFLOW & BOX SIZING GLOBAL (LAYAR 320PX KE ATAS)
-       ===================================================================== */
-    *, *::before, *::after {
-      box-sizing: border-box;
+    /* ==========================================================================
+       BATASAN DESIGN BRIEF:
+       1. Palet 4 Warna Utama (Proporsi 60-30-10):
+          - Biru Navy (Primary): #0F294A & #1E3A8A
+          - Kuning Emas (Accent): #F59E0B & #FACC15
+          - Putih & Abu Terang (Background): #F8FAFC & #FFFFFF
+          - Charcoal (Text): #1E293B & #475569
+       2. Tipografi (Maksimal 2 Jenis Font):
+          - Headline: Plus Jakarta Sans
+          - Body Copy: Inter
+       ========================================================================== */
+    :root {
+      --navy-dark: #0F294A;
+      --navy-mid: #1E3A8A;
+      --gold-main: #F59E0B;
+      --gold-light: #FACC15;
+      --gold-soft: #FEF3C7;
+      --bg-canvas: #F8FAFC;
+      --bg-surface: #FFFFFF;
+      --text-main: #1E293B;
+      --text-muted: #475569;
+      --border-soft: #E2E8F0;
+      --font-head: 'Plus Jakarta Sans', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --shadow-sm: 0 2px 8px rgba(15, 41, 74, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 41, 74, 0.10);
     }
 
-    html, body {
-      max-width: 100%;
-      overflow-x: hidden;
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
       scroll-behavior: smooth;
-      font-family: 'Inter', sans-serif;
-      background-color: #F8FAFC;
-      color: #1E293B;
-      font-size: 0.9375rem; /* 15px di HP */
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-canvas);
+      color: var(--text-main);
       line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-head);
+      line-height: 1.25;
+      overflow-wrap: break-word;
+      word-break: break-word;
+    }
+
+    p, span, li, td, th, button, input, select {
+      overflow-wrap: break-word;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 16px;
     }
 
     @media (min-width: 768px) {
-      html, body {
-        font-size: 1rem; /* 16px di Desktop */
+      .container {
+        padding: 0 24px;
       }
     }
 
-    /* Cegah kata panjang memecah layout flex/grid */
-    h1, h2, h3, h4, p, span, a, button, label, div, article, section {
+    /* ==========================================================================
+       NAVBAR (MOBILE-FIRST & DRAWER)
+       ========================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: var(--navy-dark);
+      color: #FFFFFF;
+      border-bottom: 3px solid var(--gold-main);
+      box-shadow: var(--shadow-md);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 64px;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #FFFFFF;
       min-width: 0;
-      overflow-wrap: break-word;
-      word-wrap: break-word;
     }
 
-    /* =====================================================================
-       2. TIPOGRAFI FLUIDA (FLUID TYPOGRAPHY) & ANTI-KELEWAT BARIS
-       ===================================================================== */
-    h1, h2, h3, h4, .font-heading {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background-color: var(--gold-main);
+      color: var(--navy-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
 
-    .hero-title {
-      font-size: clamp(1.6rem, 6vw, 3.1rem);
-      line-height: 1.2;
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-head);
       font-weight: 800;
+      font-size: clamp(0.92rem, 2.5vw, 1.08rem);
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--gold-light);
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-links-desktop {
+      display: none;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-links-desktop a {
+      color: #F8FAFC;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links-desktop a:hover {
+      color: var(--gold-light);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-brief-desktop {
+      display: none;
+      background-color: var(--gold-main);
+      color: var(--navy-dark);
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .btn-menu {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background-color: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    @media (min-width: 960px) {
+      .nav-links-desktop {
+        display: flex;
+      }
+      .btn-brief-desktop {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .btn-menu {
+        display: none;
+      }
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+      display: none;
+      background-color: var(--navy-dark);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 16px;
+    }
+
+    .mobile-drawer.open {
+      display: block;
+    }
+
+    .drawer-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .drawer-list a {
+      display: block;
+      padding: 10px 12px;
+      border-radius: 8px;
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.92rem;
+      background-color: rgba(255, 255, 255, 0.06);
+    }
+
+    .drawer-status {
+      background-color: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+    }
+
+    .btn-brief-mobile {
+      width: 100%;
+      min-height: 44px;
+      background-color: var(--gold-main);
+      color: var(--navy-dark);
+      border: none;
+      border-radius: 10px;
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       HERO SECTION
+       ========================================================================== */
+    .hero {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-mid) 100%);
+      color: #FFFFFF;
+      padding: 36px 0 44px;
+    }
+
+    @media (min-width: 768px) {
+      .hero {
+        padding: 56px 0 64px;
+      }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (min-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1.25fr 0.75fr;
+        gap: 32px;
+      }
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: rgba(245, 158, 11, 0.18);
+      border: 1px solid var(--gold-main);
+      color: var(--gold-light);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.55rem, 4.5vw, 2.55rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: #FFFFFF;
+    }
+
+    .hero h1 span {
+      color: var(--gold-light);
+    }
+
+    .hero-desc {
+      font-size: clamp(0.92rem, 2.2vw, 1.05rem);
+      color: #E2E8F0;
+      margin-bottom: 22px;
+      max-width: 640px;
+    }
+
+    /* Quick Search Box */
+    .quick-search {
+      background-color: var(--bg-surface);
+      padding: 14px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .quick-search {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    .quick-search input {
+      width: 100%;
+      min-height: 44px;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      color: var(--text-main);
+    }
+
+    .quick-search input:focus {
+      outline: none;
+      border-color: var(--navy-mid);
+    }
+
+    .btn-primary {
+      min-height: 44px;
+      padding: 10px 20px;
+      background-color: var(--gold-main);
+      color: var(--navy-dark);
+      border: none;
+      border-radius: 10px;
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.2s;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--gold-light);
+    }
+
+    .popular-chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .popular-label {
+      font-size: 0.8rem;
+      color: #CBD5E1;
+      font-weight: 500;
+    }
+
+    .chip-btn {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      min-height: 34px;
+    }
+
+    .chip-btn:hover {
+      background-color: var(--gold-main);
+      color: var(--navy-dark);
+      border-color: var(--gold-main);
+    }
+
+    /* Live Status Card */
+    .status-card {
+      background-color: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      backdrop-filter: blur(6px);
+    }
+
+    .status-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--gold-main);
+      color: var(--navy-dark);
+      font-weight: 700;
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .clock-text {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--gold-light);
+    }
+
+    .status-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .metric-box {
+      background-color: rgba(15, 41, 74, 0.55);
+      padding: 10px;
+      border-radius: 10px;
+    }
+
+    .metric-val {
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--gold-light);
+      display: block;
+    }
+
+    .metric-lbl {
+      font-size: 0.74rem;
+      color: #CBD5E1;
+    }
+
+    .status-note {
+      font-size: 0.8rem;
+      color: #E2E8F0;
+      background-color: rgba(15, 41, 74, 0.45);
+      padding: 10px;
+      border-radius: 8px;
+      border-left: 3px solid var(--gold-main);
+    }
+
+    /* ==========================================================================
+       SECTIONS GENERAL
+       ========================================================================== */
+    .section {
+      padding: 40px 0;
+    }
+
+    @media (min-width: 768px) {
+      .section {
+        padding: 56px 0;
+      }
+    }
+
+    .section-alt {
+      background-color: #FFFFFF;
+      border-top: 1px solid var(--border-soft);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .section-header {
+      margin-bottom: 24px;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--navy-mid);
+      background-color: var(--gold-soft);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 8px;
     }
 
     .section-title {
-      font-size: clamp(1.35rem, 4.8vw, 2.15rem);
-      line-height: 1.25;
+      font-size: clamp(1.3rem, 3.5vw, 1.85rem);
       font-weight: 800;
+      color: var(--navy-dark);
+      margin-bottom: 6px;
     }
 
-    .card-title {
-      font-size: clamp(1.05rem, 3.8vw, 1.25rem);
-      line-height: 1.35;
-      font-weight: 700;
+    .section-sub {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      max-width: 680px;
     }
 
-    /* Badge & Pill ramah layar HP (tidak pernah nowrap memaksa keluar layar) */
-    .safe-badge {
-      display: inline-flex;
-      align-items: center;
+    /* ==========================================================================
+       RUTE & TARIF SECTION
+       ========================================================================== */
+    .filter-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+      background-color: var(--bg-surface);
+      padding: 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-group {
+      display: flex;
       flex-wrap: wrap;
-      white-space: normal;
-      line-height: 1.3;
-      max-width: 100%;
+      gap: 8px;
     }
 
-    /* =====================================================================
-       3. JARAK ANTAR SECTION & ANTI-TUMPANG TINDIH (ZERO OVERLAPPING)
-       ===================================================================== */
-    .page-section {
-      position: relative;
-      display: block;
-      width: 100%;
-      padding: 3rem 1rem;
+    .tab-btn {
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-soft);
+      background-color: var(--bg-canvas);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
     }
 
-    @media (min-width: 768px) {
-      .page-section {
-        padding: 4.5rem 2rem;
+    .tab-btn.active {
+      background-color: var(--navy-dark);
+      color: #FFFFFF;
+      border-color: var(--navy-dark);
+    }
+
+    .search-sort-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .search-sort-row {
+        grid-template-columns: 1.6fr 1fr;
       }
     }
 
-    /* =====================================================================
-       4. TOUCH TARGET & MEDIA QUERY HP (320PX - 767PX)
-       ===================================================================== */
-    .touch-btn {
+    .control-input {
+      width: 100%;
       min-height: 44px;
-      display: inline-flex;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 8px;
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      color: var(--text-main);
+      background-color: #FFFFFF;
+    }
+
+    .routes-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 680px) {
+      .routes-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .routes-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .route-card {
+      background-color: var(--bg-surface);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+    }
+
+    .route-card-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .moda-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background-color: var(--navy-dark);
+      color: #FFFFFF;
+    }
+
+    .moda-badge.angkot {
+      background-color: var(--gold-main);
+      color: var(--navy-dark);
+    }
+
+    .moda-badge.akdp {
+      background-color: var(--navy-mid);
+      color: #FFFFFF;
+    }
+
+    .source-tag {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-soft);
+      padding: 3px 7px;
+      border-radius: 5px;
+    }
+
+    .route-title {
+      font-size: clamp(1.02rem, 2.5vw, 1.15rem);
+      font-weight: 800;
+      color: var(--navy-dark);
+      margin-top: 4px;
+    }
+
+    .route-po {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--navy-mid);
+    }
+
+    .route-details {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      border-top: 1px dashed var(--border-soft);
+      padding-top: 10px;
+    }
+
+    .route-details strong {
+      color: var(--text-main);
+    }
+
+    .route-price-box {
+      background-color: var(--bg-canvas);
+      border-left: 4px solid var(--gold-main);
+      padding: 10px 12px;
+      border-radius: 8px;
+    }
+
+    .price-label {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .price-value {
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: 1.08rem;
+      color: var(--navy-dark);
+    }
+
+    .route-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 400px) {
+      .route-actions {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .btn-outline {
+      min-height: 42px;
+      padding: 8px 10px;
+      border: 1.5px solid var(--navy-dark);
+      background-color: #FFFFFF;
+      color: var(--navy-dark);
+      border-radius: 8px;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .btn-outline:hover {
+      background-color: var(--navy-dark);
+      color: #FFFFFF;
+    }
+
+    .btn-add-plan {
+      min-height: 42px;
+      padding: 8px 10px;
+      border: none;
+      background-color: var(--gold-main);
+      color: var(--navy-dark);
+      border-radius: 8px;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .btn-add-plan:hover {
+      background-color: var(--gold-light);
+    }
+
+    /* ==========================================================================
+       DENAH INTERAKTIF 6 ZONA
+       ========================================================================== */
+    .map-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 900px) {
+      .map-layout {
+        grid-template-columns: 1.35fr 0.65fr;
+        align-items: start;
+      }
+    }
+
+    .map-card {
+      background-color: var(--bg-canvas);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+    }
+
+    .flow-switch {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .svg-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 8px;
+    }
+
+    .svg-wrapper svg {
+      width: 100%;
+      min-width: 310px;
+      height: auto;
+      display: block;
+    }
+
+    .zone-rect {
+      cursor: pointer;
+      transition: opacity 0.2s, stroke-width 0.2s;
+    }
+
+    .zone-rect:hover {
+      opacity: 0.9;
+    }
+
+    .zone-buttons {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .zone-buttons {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .zone-btn {
+      min-height: 42px;
+      padding: 8px 10px;
+      border: 1.5px solid var(--border-soft);
+      background-color: #FFFFFF;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .zone-btn.active {
+      background-color: var(--navy-dark);
+      color: #FFFFFF;
+      border-color: var(--navy-dark);
+    }
+
+    .zone-detail-panel {
+      background-color: var(--navy-dark);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+
+    .zone-detail-badge {
+      display: inline-block;
+      background-color: var(--gold-main);
+      color: var(--navy-dark);
+      font-weight: 800;
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .zone-detail-panel h3 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      color: var(--gold-light);
+    }
+
+    .zone-detail-panel p {
+      font-size: 0.88rem;
+      color: #E2E8F0;
+      margin-bottom: 14px;
+    }
+
+    .zone-tip {
+      background-color: rgba(255, 255, 255, 0.1);
+      border-left: 3px solid var(--gold-main);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      color: #F8FAFC;
+    }
+
+    /* ==========================================================================
+       TRIP PLANNER (KALKULATOR PERJALANAN)
+       ========================================================================== */
+    .planner-box {
+      background-color: var(--bg-surface);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .planner-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-soft);
+      margin-bottom: 14px;
+    }
+
+    .pax-control {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pax-control input {
+      width: 72px;
+      min-height: 42px;
+      text-align: center;
+      font-weight: 700;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 8px;
+    }
+
+    .plan-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .plan-item {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background-color: var(--bg-canvas);
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .btn-remove {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      color: var(--text-main);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .planner-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background-color: var(--navy-dark);
+      color: #FFFFFF;
+      padding: 16px;
+      border-radius: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .planner-footer {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .total-price {
+      font-family: var(--font-head);
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--gold-light);
+    }
+
+    /* ==========================================================================
+       FASILITAS & FAKTA LAPANGAN
+       ========================================================================== */
+    .facility-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .facility-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 960px) {
+      .facility-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .facility-card {
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .facility-card.highlight {
+      border: 1.5px solid var(--gold-main);
+      background-color: #FFFBEB;
+    }
+
+    .fac-status {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      background-color: var(--navy-dark);
+      color: #FFFFFF;
+    }
+
+    .fac-status.pending {
+      background-color: var(--gold-main);
+      color: var(--navy-dark);
+    }
+
+    .facility-card h3 {
+      font-size: 1rem;
+      color: var(--navy-dark);
+      margin-bottom: 6px;
+    }
+
+    .facility-card p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       FOOTER & MODAL DESIGN BRIEF
+       ========================================================================== */
+    .footer {
+      background-color: var(--navy-dark);
+      color: #E2E8F0;
+      padding: 36px 0 24px;
+      border-top: 4px solid var(--gold-main);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .footer-grid {
+        grid-template-columns: 1.4fr 1fr;
+      }
+    }
+
+    .footer h3 {
+      color: var(--gold-light);
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+
+    .footer p {
+      font-size: 0.86rem;
+      margin-bottom: 10px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      padding-top: 16px;
+      font-size: 0.78rem;
+      color: #CBD5E1;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 41, 74, 0.75);
+      z-index: 2000;
+      padding: 16px;
+      overflow-y: auto;
       align-items: center;
       justify-content: center;
     }
 
-    .touch-input {
-      min-height: 44px;
+    .modal-backdrop.open {
+      display: flex;
     }
 
-    @media (max-width: 640px) {
-      .mobile-stack {
-        display: flex !important;
-        flex-direction: column !important;
-        width: 100% !important;
-      }
-
-      .mobile-full {
-        width: 100% !important;
-      }
-
-      .hero-search-grid {
-        display: grid;
-        grid-template-columns: 1fr;
-        width: 100%;
-        gap: 0.75rem;
-      }
+    .modal-box {
+      background-color: #FFFFFF;
+      color: var(--text-main);
+      width: 100%;
+      max-width: 600px;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
     }
 
-    @media (min-width: 641px) {
-      .hero-search-grid {
-        display: grid;
-        grid-template-columns: 1.3fr 1fr auto;
-        width: 100%;
-        gap: 0.75rem;
-      }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-soft);
+      margin-bottom: 14px;
     }
 
-    @media (max-width: 480px) {
-      .route-card-header {
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0.75rem;
-      }
-      .route-fare-box {
-        width: 100%;
-        text-align: left;
-      }
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 12px 0;
     }
 
-    /* =====================================================================
-       5. ANIMASI & INTERAKSI DENAH SVG 6 ZONA
-       ===================================================================== */
-    @keyframes dashFlow {
-      to {
-        stroke-dashoffset: -36;
-      }
+    .swatch {
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 0.8rem;
     }
 
-    .flow-path-animated {
-      stroke-dasharray: 12 6;
-      animation: dashFlow 1.2s linear infinite;
+    .swatch-color {
+      height: 28px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+      border: 1px solid var(--border-soft);
     }
 
-    .zone-node {
-      cursor: pointer;
-      transition: filter 0.2s ease;
-    }
-
-    .zone-node:hover {
-      filter: brightness(1.08);
-    }
-
-    .zone-node.active-zone rect.zone-box {
-      stroke: #FACC15 !important;
-      stroke-width: 5px !important;
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: var(--navy-dark);
+      color: var(--gold-light);
+      border: 1.5px solid var(--gold-main);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      z-index: 3000;
+      display: none;
+      box-shadow: var(--shadow-md);
+      max-width: 90vw;
+      text-align: center;
     }
   </style>
 </head>
-<body class="antialiased selection:bg-gold-400 selection:text-navy-900">
+<body>
 
-  <!-- ===================================================================== -->
-  <!-- HEADER / NAVBAR MOBILE & DESKTOP (TINGGI RAPI 64PX DI MOBILE)         -->
-  <!-- ===================================================================== -->
-  <header class="sticky top-0 z-40 w-full bg-navy-900 text-white border-b border-navy-800 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 md:px-8 h-16 md:h-20 flex items-center justify-between gap-3">
-      <!-- Kiri: Logo & Nama Terminal -->
-      <a href="#beranda" class="flex items-center gap-2.5 sm:gap-3 focus:outline-none">
-        <div class="w-10 h-10 rounded-xl bg-gold-500 text-navy-900 flex items-center justify-center shrink-0 shadow-xs">
-          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M8 6v6"></path>
-            <path d="M15 6v6"></path>
-            <path d="M2 12h19.6"></path>
-            <path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"></path>
-            <circle cx="7" cy="18" r="2"></circle>
-            <path d="M9 18h5"></path>
-            <circle cx="16" cy="18" r="2"></circle>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#beranda" class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <rect x="3" y="4" width="18" height="13" rx="3"></rect>
+            <path d="M3 11h18M7 17v3M17 17v3"></path>
+            <circle cx="7.5" cy="14" r="1"></circle>
+            <circle cx="16.5" cy="14" r="1"></circle>
           </svg>
         </div>
-        <div>
-          <div class="font-heading font-extrabold text-white text-base sm:text-lg leading-tight">
-            Terminal Ancaran
-          </div>
-          <div class="hidden sm:block text-xs text-slate-300 font-medium">
-            Tipe A Kertawangunan &bull; Kuningan
-          </div>
+        <div class="brand-text">
+          <span class="brand-title">TTA Kertawangunan</span>
+          <span class="brand-sub">Terminal Ancaran • Kemenhub BPTD Jabar</span>
         </div>
       </a>
 
-      <!-- Tengah: Navigasi Desktop (Hanya tampil >= 768px) -->
-      <nav aria-label="Navigasi Utama" class="hidden md:flex items-center gap-1 lg:gap-2">
-        <a href="#rute-tarif" class="px-3 py-2 rounded-xl text-sm font-semibold text-slate-100 hover:bg-navy-800 hover:text-gold-400 transition-colors">
-          Rute &amp; Tarif
-        </a>
-        <a href="#denah-terminal" class="px-3 py-2 rounded-xl text-sm font-semibold text-slate-100 hover:bg-navy-800 hover:text-gold-400 transition-colors">
-          Denah Terminal
-        </a>
-        <a href="#rencana-perjalanan" class="px-3 py-2 rounded-xl text-sm font-semibold text-slate-100 hover:bg-navy-800 hover:text-gold-400 transition-colors inline-flex items-center gap-1.5">
-          <span>Rencana Perjalanan</span>
-          <span id="desktop-planner-badge" class="bg-gold-500 text-navy-900 font-extrabold text-xs px-2 py-0.5 rounded-full">0</span>
-        </a>
-        <a href="#fasilitas" class="px-3 py-2 rounded-xl text-sm font-semibold text-slate-100 hover:bg-navy-800 hover:text-gold-400 transition-colors">
-          Fasilitas
-        </a>
+      <nav class="nav-links-desktop" aria-label="Navigasi Utama">
+        <a href="#rute">Rute & Tarif</a>
+        <a href="#denah">Denah 6 Zona</a>
+        <a href="#rencana">Rencana Perjalanan</a>
+        <a href="#fasilitas">Fasilitas & Keselamatan</a>
       </nav>
 
-      <!-- Kanan: Status WIB & Tombol Brief (Desktop >= 1024px) -->
-      <div class="hidden lg:flex items-center gap-3">
-        <div class="text-right">
-          <div id="desktop-wib-clock" class="text-xs font-bold text-gold-400">Memuat WIB...</div>
-          <div id="desktop-loket-status" class="text-[11px] text-slate-300">Terminal 24 Jam</div>
-        </div>
-        <button type="button" id="btn-desktop-brief" class="touch-btn bg-gold-500 hover:bg-gold-400 text-navy-900 font-heading font-extrabold text-xs px-3.5 py-2 rounded-xl transition-colors">
-          Spesifikasi Design Brief
+      <div class="nav-actions">
+        <button type="button" class="btn-brief-desktop" onclick="openBriefModal()">Spesifikasi Design Brief</button>
+        <button type="button" class="btn-menu" id="menuToggle" aria-label="Buka Menu" aria-expanded="false" onclick="toggleDrawer()">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
         </button>
       </div>
-
-      <!-- Kanan Mobile: Tombol Menu Hamburger (Hanya tampil < 768px) -->
-      <button
-        type="button"
-        id="btn-mobile-drawer"
-        aria-label="Buka Menu Navigasi"
-        aria-expanded="false"
-        class="md:hidden touch-btn w-11 h-11 rounded-xl bg-navy-800 hover:bg-gold-500 hover:text-navy-900 text-white border border-white/15 shrink-0 transition-colors"
-      >
-        <svg id="icon-hamburger" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <line x1="3" y1="12" x2="21" y2="12"></line>
-          <line x1="3" y1="18" x2="21" y2="18"></line>
-        </svg>
-        <svg id="icon-close-menu" class="hidden w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-        </svg>
-      </button>
     </div>
 
-    <!-- Menu Drawer Mobile (Tampil saat Hamburger diklik di layar < 768px) -->
-    <div id="mobile-nav-drawer" class="hidden md:hidden bg-navy-900 border-t border-navy-800 px-4 py-4 space-y-3 shadow-xl">
-      <!-- Info Jam Operasional Real-Time WIB -->
-      <div class="bg-navy-800 border border-white/15 rounded-xl p-3 flex flex-col gap-1">
-        <div class="flex items-center gap-2 text-xs font-bold text-gold-400">
-          <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse shrink-0"></span>
-          <span id="mobile-wib-clock">Memuat Waktu WIB...</span>
-        </div>
-        <div id="mobile-loket-status" class="text-xs text-slate-200">
-          Terminal Buka 24 Jam &bull; Loket 05.00–21.00 WIB
-        </div>
-      </div>
-
-      <!-- Link Navigasi Mobile -->
-      <nav class="flex flex-col gap-1.5" aria-label="Menu Mobile">
-        <a href="#rute-tarif" class="mobile-drawer-link touch-btn justify-start px-3.5 py-2.5 rounded-xl bg-navy-800/60 hover:bg-navy-800 text-white font-semibold text-sm">
-          1. Rute &amp; Tarif Angkutan
-        </a>
-        <a href="#denah-terminal" class="mobile-drawer-link touch-btn justify-start px-3.5 py-2.5 rounded-xl bg-navy-800/60 hover:bg-navy-800 text-white font-semibold text-sm">
-          2. Denah Interaktif 6 Zona
-        </a>
-        <a href="#rencana-perjalanan" class="mobile-drawer-link touch-btn justify-between px-3.5 py-2.5 rounded-xl bg-navy-800/60 hover:bg-navy-800 text-white font-semibold text-sm">
-          <span>3. Rencana Perjalanan (Trip Planner)</span>
-          <span id="mobile-planner-badge" class="bg-gold-500 text-navy-900 font-extrabold text-xs px-2.5 py-0.5 rounded-full">0</span>
-        </a>
-        <a href="#fasilitas" class="mobile-drawer-link touch-btn justify-start px-3.5 py-2.5 rounded-xl bg-navy-800/60 hover:bg-navy-800 text-white font-semibold text-sm">
-          4. Fasilitas Publik &amp; Alamat
-        </a>
-      </nav>
-
-      <!-- Tombol Spesifikasi Design Brief -->
-      <button type="button" id="btn-mobile-brief" class="touch-btn w-full bg-gold-500 hover:bg-gold-400 text-navy-900 font-heading font-extrabold text-sm px-4 py-3 rounded-xl">
-        Lihat Spesifikasi Design Brief
-      </button>
+    <div class="mobile-drawer" id="mobileDrawer">
+      <ul class="drawer-list">
+        <li><a href="#rute" onclick="toggleDrawer()">Rute, Jadwal & Tarif Resmi</a></li>
+        <li><a href="#denah" onclick="toggleDrawer()">Denah Skematis 6 Zona</a></li>
+        <li><a href="#rencana" onclick="toggleDrawer()">Kalkulator Rencana Perjalanan</a></li>
+        <li><a href="#fasilitas" onclick="toggleDrawer()">Fasilitas & Standar Ramp Check</a></li>
+      </ul>
+      <div class="drawer-status" id="drawerClock">Operasional Terminal: 24 Jam (Memuat waktu WIB...)</div>
+      <button type="button" class="btn-brief-mobile" onclick="toggleDrawer(); openBriefModal();">Lihat Spesifikasi Design Brief</button>
     </div>
   </header>
 
-  <!-- ===================================================================== -->
-  <!-- HERO SECTION & PENCARI RUTE CEPAT (ZERO NEGATIVE MARGIN / OVERLAP)    -->
-  <!-- ===================================================================== -->
-  <section id="beranda" class="page-section bg-navy-900 text-white border-b border-navy-800">
-    <div class="max-w-7xl mx-auto space-y-8">
-      <!-- Blok Judul & Pengantar -->
-      <div class="max-w-3xl space-y-4">
-        <div class="safe-badge bg-navy-800 border border-gold-400/40 text-gold-400 font-semibold text-xs sm:text-sm px-3.5 py-1.5 rounded-xl">
-          Portal Panduan Resmi &bull; Terminal Tipe A Kertawangunan, Kuningan
+  <!-- HERO -->
+  <section class="hero" id="beranda">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-badge">Kementerian Perhubungan RI • BPTD Kelas II Jawa Barat</span>
+        <h1>Panduan Rute, Tarif & Zona <span>Terminal Tipe A Kertawangunan</span></h1>
+        <p class="hero-desc">
+          Dikenal masyarakat sebagai <strong>Terminal Ancaran</strong>. Cek rincian trayek Angkot, bus AKDP Bandung, hingga AKAP Jabodetabek, Jawa Tengah, dan Jawa Timur dalam sekali lihat.
+        </p>
+
+        <div class="quick-search">
+          <input type="text" id="heroSearchInput" placeholder="Ketik kota tujuan atau nama PO (misal: Bandung, Jakarta, Surabaya, Primajasa)..." />
+          <button type="button" class="btn-primary" onclick="applyHeroSearch()">Cari Rute</button>
         </div>
 
-        <h1 class="hero-title text-white">
-          Cek Rute, Estimasi Tarif, dan Denah Terminal Ancaran dalam Sekali Lihat.
-        </h1>
+        <div class="popular-chips">
+          <span class="popular-label">Tujuan Populer:</span>
+          <button type="button" class="chip-btn" onclick="quickFilter('Bandung')">Bandung (Rp 65rb)</button>
+          <button type="button" class="chip-btn" onclick="quickFilter('Jakarta')">Jakarta (Rp 100–150rb)</button>
+          <button type="button" class="chip-btn" onclick="quickFilter('Semarang')">Semarang</button>
+          <button type="button" class="chip-btn" onclick="quickFilter('Surabaya')">Surabaya</button>
+          <button type="button" class="chip-btn" onclick="quickFilter('Angkot')">Angkot Kota</button>
+        </div>
+      </div>
 
-        <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
-          Panduan mobilitas darat yang ringkas dan mudah dipahami bagi calon penumpang bus Antarkota Antarprovinsi (AKAP), bus Antarkota Dalam Provinsi (AKDP), serta angkutan kota (Angkot) di Kabupaten Kuningan.
+      <aside class="status-card" aria-label="Status Operasional Terminal">
+        <div class="status-top">
+          <span class="live-pill">OPERASIONAL 24 JAM</span>
+          <span class="clock-text" id="heroClock">--:-- WIB</span>
+        </div>
+        <div class="status-metrics">
+          <div class="metric-box">
+            <span class="metric-val">3 Moda</span>
+            <span class="metric-lbl">AKAP, AKDP & Angkot</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-val">±10 Trayek</span>
+            <span class="metric-lbl">Koridor Utama Terdata</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-val">2.339/Shift</span>
+            <span class="metric-lbl">Puncak Arus Penumpang</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-val">Ramp Check</span>
+            <span class="metric-lbl">Wajib Uji Laik Jalan</span>
+          </div>
+        </div>
+        <div class="status-note">
+          <strong>Info Lapangan:</strong> Penjagaan petugas aktif 24 jam (bebas premanisme). Untuk jadwal mendadak, cek <strong>IG Resmi @tta_kertawangunan</strong> atau tanya langsung ke agen PO di loket.
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- RUTE & TARIF -->
+  <section class="section" id="rute">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Data Riset Lapangan & Arsip Resmi</span>
+        <h2 class="section-title">Daftar Rute, Jadwal & Tarif Resmi</h2>
+        <p class="section-sub">
+          Filter berdasarkan jenis layanan angkutan atau ketik kota tujuan. Klik <strong>+ Rencana</strong> untuk menghitung estimasi total ongkos perjalanan Anda.
         </p>
       </div>
 
-      <!-- Kotak Pencari Rute Cepat (Menumpuk Vertikal di HP < 640px) -->
-      <div class="bg-surface text-charcoal rounded-2xl p-4 sm:p-6 shadow-lg border-2 border-gold-500 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <h2 class="font-heading font-extrabold text-navy-900 text-base sm:text-lg">
-            Pencari Rute &amp; Tarif Cepat
-          </h2>
-          <span class="safe-badge bg-canvas border border-slate-200 text-muted text-xs font-semibold px-2.5 py-1 rounded-lg">
-            Pilih tujuan atau jenis angkutan Anda
-          </span>
+      <div class="filter-toolbar">
+        <div class="tab-group" role="tablist">
+          <button type="button" class="tab-btn active" data-cat="ALL" onclick="setCategory('ALL', this)">Semua Layanan</button>
+          <button type="button" class="tab-btn" data-cat="Angkot" onclick="setCategory('Angkot', this)">Angkot Kota</button>
+          <button type="button" class="tab-btn" data-cat="AKDP" onclick="setCategory('AKDP', this)">AKDP (Jawa Barat)</button>
+          <button type="button" class="tab-btn" data-cat="AKAP-Timur" onclick="setCategory('AKAP-Timur', this)">AKAP Jateng & Jatim</button>
+          <button type="button" class="tab-btn" data-cat="AKAP-Barat" onclick="setCategory('AKAP-Barat', this)">AKAP Jabodetabek & Merak</button>
         </div>
 
-        <form id="hero-quick-form" class="hero-search-grid">
-          <!-- Input 1: Pilihan Kota Tujuan -->
-          <div class="flex flex-col gap-1.5">
-            <label for="hero-city-select" class="text-xs font-bold text-navy-900">
-              Kota / Wilayah Tujuan
-            </label>
-            <select id="hero-city-select" class="touch-input w-full bg-canvas border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-charcoal focus:outline-none focus:border-navy-800">
-              <option value="">Semua Kota Tujuan</option>
-              <option value="Cirendang">Cirendang (Dalam Kota Kuningan)</option>
-              <option value="Pusat Kota">Pusat Kota Kuningan</option>
-              <option value="Cirebon">Cirebon</option>
-              <option value="Bandung">Bandung</option>
-              <option value="Bekasi">Bekasi</option>
-              <option value="Bogor">Bogor</option>
-              <option value="Jakarta">Jakarta &amp; Jabodetabek</option>
-              <option value="Yogyakarta">Yogyakarta</option>
-              <option value="Surabaya">Surabaya</option>
-            </select>
-          </div>
-
-          <!-- Input 2: Kategori Angkutan -->
-          <div class="flex flex-col gap-1.5">
-            <label for="hero-category-select" class="text-xs font-bold text-navy-900">
-              Kategori Angkutan
-            </label>
-            <select id="hero-category-select" class="touch-input w-full bg-canvas border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-charcoal focus:outline-none focus:border-navy-800">
-              <option value="ALL">Semua Kategori</option>
-              <option value="ANGKOT">Angkot (Dalam Kota)</option>
-              <option value="AKDP">Bus AKDP (Jawa Barat)</option>
-              <option value="AKAP">Bus AKAP (Luar Provinsi)</option>
-            </select>
-          </div>
-
-          <!-- Tombol Cari Rute -->
-          <div class="flex flex-col justify-end">
-            <button type="submit" class="touch-btn w-full bg-gold-500 hover:bg-gold-400 text-navy-900 font-heading font-extrabold text-sm sm:text-base px-6 py-2.5 rounded-xl shadow-xs transition-colors">
-              Cari Rute
-            </button>
-          </div>
-        </form>
+        <div class="search-sort-row">
+          <input type="text" id="routeSearchInput" class="control-input" placeholder="Filter kota tujuan, titik turun, atau nama PO..." oninput="renderRoutes()" />
+          <select id="routeSortSelect" class="control-input" onchange="renderRoutes()" aria-label="Urutkan tarif">
+            <option value="default">Urutan: Rekomendasi Utama</option>
+            <option value="cheap">Tarif: Termurah ke Termahal</option>
+            <option value="expensive">Tarif: Termahal ke Termurah</option>
+          </select>
+        </div>
       </div>
 
-      <!-- 3 Kartu Ringkasan Operasional -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div class="bg-navy-800 border border-white/15 rounded-2xl p-4 sm:p-5 space-y-1.5">
-          <div class="text-xs font-bold uppercase tracking-wider text-gold-400">Jam Operasional</div>
-          <div class="font-heading font-extrabold text-base sm:text-lg text-white">Terminal Buka 24 Jam</div>
-          <p class="text-xs sm:text-sm text-slate-200">
-            Loket tiket resmi PO aktif pukul <strong>05.00 – 21.00 WIB</strong>. Disarankan tiba 30–60 menit sebelum berangkat.
-          </p>
+      <div class="routes-grid" id="routesGrid"></div>
+    </div>
+  </section>
+
+  <!-- DENAH 6 ZONA -->
+  <section class="section section-alt" id="denah">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Wayfinding & Tata Ruang</span>
+        <h2 class="section-title">Denah Skematis 6 Zona & Alur Penumpang</h2>
+        <p class="section-sub">
+          Berdasarkan hasil wawancara petugas pengaturan lintas, pilih zona pada peta atau tombol di bawah untuk memahami alur masuk hingga naik ke peron bus.
+        </p>
+      </div>
+
+      <div class="map-layout">
+        <div class="map-card">
+          <div class="flow-switch">
+            <button type="button" class="tab-btn active" id="flowBusBtn" onclick="setFlowMode('bus')">Alur Penumpang Bus (AKDP/AKAP)</button>
+            <button type="button" class="tab-btn" id="flowAngkotBtn" onclick="setFlowMode('angkot')">Alur Sambungan Angkot</button>
+          </div>
+
+          <div class="svg-wrapper">
+            <svg viewBox="0 0 640 340" role="img" aria-label="Denah Skematis 6 Zona Terminal Tipe A Kertawangunan">
+              <rect x="0" y="0" width="640" height="340" rx="12" fill="#F8FAFC" />
+              <!-- Jalan Raya -->
+              <rect x="16" y="282" width="608" height="42" rx="8" fill="#1E293B" />
+              <text x="320" y="308" fill="#FACC15" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800" text-anchor="middle">
+                JL. MOCHAMAD YAMIN (JALUR UTAMA KUNINGAN – CIREBON)
+              </text>
+
+              <!-- Zona 1: Gerbang & Pengaturan Lintas -->
+              <g class="zone-rect" onclick="selectZone(1)">
+                <rect id="svg-z1" x="24" y="210" width="175" height="58" rx="8" fill="#0F294A" stroke="#F59E0B" stroke-width="3" />
+                <text x="111" y="235" fill="#FACC15" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800" text-anchor="middle">ZONA 1: GERBANG</text>
+                <text x="111" y="253" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="10" text-anchor="middle">Pengaturan Lintas & Masuk</text>
+              </g>
+
+              <!-- Zona 2: Pos Informasi & Pencatatan TOS -->
+              <g class="zone-rect" onclick="selectZone(2)">
+                <rect id="svg-z2" x="225" y="210" width="190" height="58" rx="8" fill="#1E3A8A" />
+                <text x="320" y="235" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800" text-anchor="middle">ZONA 2: POS INFO</text>
+                <text x="320" y="253" fill="#E2E8F0" font-family="Inter, sans-serif" font-size="10" text-anchor="middle">Petugas Info & Pencatat TOS</text>
+              </g>
+
+              <!-- Zona 6: Pangkalan Angkot & Parkir -->
+              <g class="zone-rect" onclick="selectZone(6)">
+                <rect id="svg-z6" x="441" y="210" width="175" height="58" rx="8" fill="#F59E0B" />
+                <text x="528" y="235" fill="#0F294A" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800" text-anchor="middle">ZONA 6: ANGKOT</text>
+                <text x="528" y="253" fill="#0F294A" font-family="Inter, sans-serif" font-size="10" font-weight="600" text-anchor="middle">Jalur 05, 10 & Area Parkir</text>
+              </g>
+
+              <!-- Zona 3: Deretan Loket & Agen PO -->
+              <g class="zone-rect" onclick="selectZone(3)">
+                <rect id="svg-z3" x="24" y="118" width="275" height="68" rx="8" fill="#1E3A8A" />
+                <text x="161" y="147" fill="#FACC15" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800" text-anchor="middle">ZONA 3: AGEN & LOKET RESMI PO</text>
+                <text x="161" y="166" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="10.5" text-anchor="middle">Primajasa, Sugeng Rahayu, Harapan Kita, Luragung</text>
+              </g>
+
+              <!-- Zona 4: Ruang Tunggu & Fasilitas -->
+              <g class="zone-rect" onclick="selectZone(4)">
+                <rect id="svg-z4" x="325" y="118" width="291" height="68" rx="8" fill="#0F294A" />
+                <text x="470" y="147" fill="#FACC15" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800" text-anchor="middle">ZONA 4: RUANG TUNGGU & FASILITAS</text>
+                <text x="470" y="166" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="10.5" text-anchor="middle">Ruang Tunggu Utama, Musala, Toilet & Kios</text>
+              </g>
+
+              <!-- Zona 5: Peron Keberangkatan & Ramp Check -->
+              <g class="zone-rect" onclick="selectZone(5)">
+                <rect id="svg-z5" x="24" y="22" width="592" height="72" rx="8" fill="#0F294A" />
+                <text x="320" y="52" fill="#FACC15" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="800" text-anchor="middle">ZONA 5: PERON KEBERANGKATAN BUS AKDP & AKAP</text>
+                <text x="320" y="72" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11" text-anchor="middle">Jalur Parkir Armada • Area Wajib Ramp Check Keselamatan Sebelum Berangkat</text>
+              </g>
+
+              <!-- Garis Alur Penumpang -->
+              <path id="flowPath" d="M 111 210 L 111 196 L 320 196 L 320 210 M 320 196 L 161 196 L 161 186 M 300 152 L 325 152 M 470 118 L 470 94"
+                    fill="none" stroke="#F59E0B" stroke-width="4" stroke-dasharray="7 5" stroke-linecap="round" />
+            </svg>
+          </div>
+
+          <div class="zone-buttons" id="zoneButtons">
+            <button type="button" class="zone-btn active" onclick="selectZone(1)">1. Gerbang Masuk</button>
+            <button type="button" class="zone-btn" onclick="selectZone(2)">2. Pos Info & TOS</button>
+            <button type="button" class="zone-btn" onclick="selectZone(3)">3. Agen & Loket PO</button>
+            <button type="button" class="zone-btn" onclick="selectZone(4)">4. Ruang Tunggu</button>
+            <button type="button" class="zone-btn" onclick="selectZone(5)">5. Peron & Ramp Check</button>
+            <button type="button" class="zone-btn" onclick="selectZone(6)">6. Pangkalan Angkot</button>
+          </div>
         </div>
 
-        <div class="bg-navy-800 border border-white/15 rounded-2xl p-4 sm:p-5 space-y-1.5">
-          <div class="text-xs font-bold uppercase tracking-wider text-gold-400">Jaringan Rute</div>
-          <div class="font-heading font-extrabold text-base sm:text-lg text-white">Angkot, AKDP &amp; AKAP</div>
-          <p class="text-xs sm:text-sm text-slate-200">
-            Terhubung ke pusat kota Kuningan (Trayek 05 &amp; 10), kota-kota Jawa Barat, Jabodetabek, hingga Jawa Timur.
+        <aside class="zone-detail-panel" id="zoneDetailPanel">
+          <span class="zone-detail-badge" id="zdBadge">ZONA 1 DARI 6</span>
+          <h3 id="zdTitle">Gerbang Utama & Pengaturan Lintas</h3>
+          <p id="zdDesc">
+            Titik akses masuk kendaraan bus, angkutan kota, dan penumpang dari Jl. Mochamad Yamin. Petugas pengaturan lintas berjaga di area depan untuk mengendalikan arus kendaraan agar tertib.
           </p>
-        </div>
-
-        <div class="bg-navy-800 border border-white/15 rounded-2xl p-4 sm:p-5 space-y-1.5">
-          <div class="text-xs font-bold uppercase tracking-wider text-gold-400">Lokasi &amp; Akses</div>
-          <div class="font-heading font-extrabold text-base sm:text-lg text-white">Poros Kuningan – Cirebon</div>
-          <p class="text-xs sm:text-sm text-slate-200">
-            Jl. Mochamad Yamin No. 48, Desa Babakanreuma/Kertawangunan, Kec. Sindangagung, Kab. Kuningan.
-          </p>
-        </div>
+          <div class="zone-tip" id="zdTip">
+            <strong>Panduan Lapangan:</strong> Saat baru tiba di gerbang, langsung tanyakan arah jalur kota tujuan kepada petugas berseragam agar tidak salah peron.
+          </div>
+        </aside>
       </div>
     </div>
   </section>
 
-  <!-- ===================================================================== -->
-  <!-- SECTION 1: DAFTAR RUTE & ESTIMASI TARIF (MOBILE-FIRST CARDS)          -->
-  <!-- ===================================================================== -->
-  <section id="rute-tarif" class="page-section bg-canvas border-b border-slate-200">
-    <div class="max-w-7xl mx-auto space-y-6">
-      <div class="space-y-2">
-        <span class="safe-badge bg-navy-900 text-gold-400 font-heading font-bold text-xs uppercase tracking-wider px-3 py-1 rounded-lg">
-          Informasi Trayek &amp; Ongkos
-        </span>
-        <h2 class="section-title text-navy-900">
-          Daftar Rute &amp; Estimasi Tarif Angkutan
-        </h2>
-        <p class="text-muted text-sm sm:text-base max-w-2xl">
-          Gunakan filter kategori atau ketik nama kota/PO bus. Simpan rute ke Rencana Perjalanan untuk menghitung total biaya perjalanan Anda.
+  <!-- RENCANA PERJALANAN (TRIP PLANNER) -->
+  <section class="section" id="rencana">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Simulasi Biaya Perjalanan</span>
+        <h2 class="section-title">Penyusun Rencana Perjalanan</h2>
+        <p class="section-sub">
+          Gabungkan moda sambungan (misalnya Angkot Kota + Bus AKDP/AKAP) dan atur jumlah penumpang untuk memperkirakan total biaya perjalanan.
         </p>
       </div>
 
-      <!-- Panel Filter, Pencarian PO/Kota & Urutkan (Menumpuk Rapi di HP < 640px) -->
-      <div class="bg-surface border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-2xs space-y-4">
-        <!-- Tab Filter Kategori -->
-        <div class="mobile-stack sm:flex sm:flex-wrap gap-2" role="tablist" aria-label="Filter Kategori Angkutan">
-          <button type="button" data-cat="ALL" class="filter-tab-btn touch-btn mobile-full sm:w-auto bg-navy-900 text-white font-heading font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-colors">
-            Semua (9)
-          </button>
-          <button type="button" data-cat="ANGKOT" class="filter-tab-btn touch-btn mobile-full sm:w-auto bg-canvas hover:bg-slate-100 text-charcoal border border-slate-200 font-heading font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-colors">
-            Angkot
-          </button>
-          <button type="button" data-cat="AKDP" class="filter-tab-btn touch-btn mobile-full sm:w-auto bg-canvas hover:bg-slate-100 text-charcoal border border-slate-200 font-heading font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-colors">
-            Bus AKDP
-          </button>
-          <button type="button" data-cat="AKAP" class="filter-tab-btn touch-btn mobile-full sm:w-auto bg-canvas hover:bg-slate-100 text-charcoal border border-slate-200 font-heading font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-colors">
-            Bus AKAP
-          </button>
+      <div class="planner-box">
+        <div class="planner-controls">
+          <div class="pax-control">
+            <label for="paxInput"><strong>Jumlah Penumpang:</strong></label>
+            <input type="number" id="paxInput" min="1" max="20" value="1" onchange="renderPlan()" />
+          </div>
+          <button type="button" class="btn-outline" onclick="clearPlan()">Kosongkan Rencana</button>
         </div>
 
-        <!-- Baris Pencarian Teks & Dropdown Urutkan Tarif -->
-        <div class="mobile-stack sm:flex sm:flex-row sm:items-center gap-3 pt-3 border-t border-slate-100">
-          <div class="flex-1">
-            <label for="route-keyword-input" class="sr-only">Cari kota tujuan atau nama PO bus</label>
-            <input
-              type="text"
-              id="route-keyword-input"
-              placeholder="Cari kota tujuan, jalur, atau nama PO (misal: DAMRI, Primajasa, Trayek 05)..."
-              class="touch-input w-full bg-canvas border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-charcoal focus:outline-none focus:border-navy-800"
-            />
-          </div>
+        <ul class="plan-list" id="planList"></ul>
 
-          <div class="sm:w-64">
-            <label for="route-sort-select" class="sr-only">Urutkan tarif</label>
-            <select id="route-sort-select" class="touch-input w-full bg-canvas border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-navy-900 focus:outline-none focus:border-navy-800">
-              <option value="default">Urutkan: Rute Utama</option>
-              <option value="fare-asc">Tarif: Termurah ke Termahal</option>
-              <option value="fare-desc">Tarif: Termahal ke Termurah</option>
-              <option value="name-asc">Tujuan: A – Z</option>
-            </select>
-          </div>
-
-          <button type="button" id="btn-reset-all-routes" class="hidden touch-btn mobile-full sm:w-auto bg-slate-100 hover:bg-slate-200 text-navy-900 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl">
-            Reset Filter
-          </button>
-        </div>
-
-        <div id="routes-counter-text" class="text-xs sm:text-sm font-semibold text-navy-900">
-          Menampilkan 9 dari 9 layanan rute
-        </div>
-      </div>
-
-      <!-- Daftar Kartu Rute -->
-      <div id="routes-cards-container" class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
-        <!-- Dirender melalui JavaScript -->
-      </div>
-
-      <!-- Empty State -->
-      <div id="routes-empty-box" class="hidden bg-surface border border-slate-200 rounded-2xl p-6 sm:p-8 text-center space-y-3">
-        <h3 class="card-title text-navy-900">Rute Tidak Ditemukan</h3>
-        <p class="text-muted text-sm max-w-md mx-auto">
-          Tidak ada rute yang sesuai dengan pencarian Anda. Silakan tekan tombol di bawah untuk menampilkan kembali seluruh layanan rute.
-        </p>
-        <button type="button" id="btn-empty-restore" class="touch-btn bg-gold-500 hover:bg-gold-400 text-navy-900 font-heading font-extrabold text-sm px-5 py-2.5 rounded-xl">
-          Tampilkan Semua Rute
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================================================================== -->
-  <!-- SECTION 2: DENAH SKEMATIS INTERAKTIF 6 ZONA TERMINAL ANCARAN          -->
-  <!-- ===================================================================== -->
-  <section id="denah-terminal" class="page-section bg-surface border-b border-slate-200">
-    <div class="max-w-7xl mx-auto space-y-6">
-      <div class="space-y-2">
-        <span class="safe-badge bg-navy-900 text-gold-400 font-heading font-bold text-xs uppercase tracking-wider px-3 py-1 rounded-lg">
-          Panduan Tata Letak &amp; Wayfinding
-        </span>
-        <h2 class="section-title text-navy-900">
-          Denah Skematis Interaktif 6 Zona Terminal
-        </h2>
-        <p class="text-muted text-sm sm:text-base max-w-2xl">
-          Pilih salah satu zona pada peta atau tombol di bawah untuk melihat fungsi area, serta aktifkan simulasi garis alur perjalanan penumpang.
-        </p>
-      </div>
-
-      <!-- Tombol Simulasi Alur Penumpang (Ramah Layar Sentuh) -->
-      <div class="mobile-stack sm:flex sm:flex-wrap items-center gap-2.5">
-        <button type="button" id="btn-sim-bus" class="touch-btn mobile-full sm:w-auto bg-canvas hover:bg-slate-100 text-navy-900 border border-slate-300 font-heading font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl gap-2 transition-colors">
-          <span class="w-2.5 h-2.5 rounded-full bg-gold-500 shrink-0"></span>
-          <span>Alur Penumpang Bus AKDP/AKAP</span>
-        </button>
-        <button type="button" id="btn-sim-angkot" class="touch-btn mobile-full sm:w-auto bg-canvas hover:bg-slate-100 text-navy-900 border border-slate-300 font-heading font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl gap-2 transition-colors">
-          <span class="w-2.5 h-2.5 rounded-full bg-navy-800 shrink-0"></span>
-          <span>Alur Angkot</span>
-        </button>
-        <button type="button" id="btn-sim-off" class="hidden touch-btn mobile-full sm:w-auto bg-slate-100 hover:bg-slate-200 text-charcoal font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl">
-          Matikan Simulasi Alur
-        </button>
-      </div>
-
-      <!-- Grid Vertikal di HP (grid-cols-1) & 12 Kolom di Desktop (lg:grid-cols-12) -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <!-- Peta SVG Responsif Penuh (7 Kolom di Desktop) -->
-        <div class="lg:col-span-7 bg-canvas border border-slate-200 rounded-2xl p-3 sm:p-5 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-muted">
-            <span>Ketuk kotak zona pada denah untuk detail</span>
-            <span id="sim-status-pill" class="hidden safe-badge bg-gold-400/40 text-navy-900 font-bold px-2.5 py-0.5 rounded-md">
-              Simulasi Alur Aktif
-            </span>
-          </div>
-
-          <svg viewBox="0 0 800 480" class="w-full h-auto block select-none" role="img" aria-label="Denah Skematis Interaktif 6 Zona Terminal Ancaran">
-            <!-- Bingkai Kawasan Terminal -->
-            <rect x="8" y="8" width="784" height="392" rx="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2.5"/>
-
-            <!-- Jalan Raya Utama di Bawah -->
-            <rect x="8" y="410" width="784" height="62" rx="14" fill="#1E293B"/>
-            <line x1="30" y1="441" x2="770" y2="441" stroke="#FACC15" stroke-width="3" stroke-dasharray="16,10"/>
-            <text x="400" y="433" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">
-              JL. MOCHAMAD YAMIN NO. 48 (JALUR UTAMA KUNINGAN – CIREBON)
-            </text>
-            <text x="400" y="457" text-anchor="middle" fill="#FACC15" font-size="12" font-weight="700" font-family="Inter, sans-serif">
-              &larr; Arah Pusat Kota Kuningan / Cirendang &nbsp;&nbsp;&bull;&nbsp;&nbsp; Arah Sindangagung / Cirebon &rarr;
-            </text>
-
-            <!-- ZONA 5: Peron Keberangkatan Bus AKDP (Atas Kiri) -->
-            <g id="map-zone-5" data-zone="5" class="zone-node" tabindex="0" role="button" aria-label="Zona 5 Peron Keberangkatan Bus AKDP">
-              <rect class="zone-box" x="26" y="26" width="364" height="110" rx="14" fill="#0F294A" stroke="#CBD5E1" stroke-width="2.5"/>
-              <rect x="42" y="40" width="84" height="26" rx="7" fill="#F59E0B"/>
-              <text x="84" y="58" text-anchor="middle" fill="#0F294A" font-size="13" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">ZONA 5</text>
-              <text x="138" y="58" fill="#FFFFFF" font-size="16" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">
-                Peron Bus AKDP
-              </text>
-              <text x="42" y="88" fill="#E2E8F0" font-size="13" font-weight="500" font-family="Inter, sans-serif">
-                Jurusan Jawa Barat: Cirebon, Bandung,
-              </text>
-              <text x="42" y="110" fill="#FACC15" font-size="13" font-weight="700" font-family="Inter, sans-serif">
-                Bekasi &amp; Bogor (Peron Jalur 1 – 3)
-              </text>
-            </g>
-
-            <!-- ZONA 6: Peron Keberangkatan Bus AKAP (Atas Kanan) -->
-            <g id="map-zone-6" data-zone="6" class="zone-node" tabindex="0" role="button" aria-label="Zona 6 Peron Keberangkatan Bus AKAP">
-              <rect class="zone-box" x="410" y="26" width="364" height="110" rx="14" fill="#0F294A" stroke="#CBD5E1" stroke-width="2.5"/>
-              <rect x="426" y="40" width="84" height="26" rx="7" fill="#F59E0B"/>
-              <text x="468" y="58" text-anchor="middle" fill="#0F294A" font-size="13" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">ZONA 6</text>
-              <text x="522" y="58" fill="#FFFFFF" font-size="16" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">
-                Peron Bus AKAP
-              </text>
-              <text x="426" y="88" fill="#E2E8F0" font-size="13" font-weight="500" font-family="Inter, sans-serif">
-                Luar Provinsi: Jakarta, Jabodetabek,
-              </text>
-              <text x="426" y="110" fill="#FACC15" font-size="13" font-weight="700" font-family="Inter, sans-serif">
-                Yogyakarta &amp; Surabaya (Peron Jalur 4 – 6)
-              </text>
-            </g>
-
-            <!-- ZONA 3: Deretan Loket Tiket Resmi PO (Tengah Kiri) -->
-            <g id="map-zone-3" data-zone="3" class="zone-node" tabindex="0" role="button" aria-label="Zona 3 Deretan Loket Tiket Resmi PO">
-              <rect class="zone-box" x="26" y="152" width="364" height="108" rx="14" fill="#1E3A8A" stroke="#CBD5E1" stroke-width="2.5"/>
-              <rect x="42" y="166" width="84" height="26" rx="7" fill="#FACC15"/>
-              <text x="84" y="184" text-anchor="middle" fill="#0F294A" font-size="13" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">ZONA 3</text>
-              <text x="138" y="184" fill="#FFFFFF" font-size="16" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">
-                Loket Tiket Resmi PO
-              </text>
-              <text x="42" y="214" fill="#FFFFFF" font-size="13" font-weight="500" font-family="Inter, sans-serif">
-                Gedung Utama &bull; Buka 05.00 – 21.00 WIB
-              </text>
-              <text x="42" y="236" fill="#FACC15" font-size="13" font-weight="700" font-family="Inter, sans-serif">
-                DAMRI, Primajasa, Luragung, Setia Negara, dll.
-              </text>
-            </g>
-
-            <!-- ZONA 4: Ruang Tunggu Utama & Fasilitas Publik (Tengah Kanan) -->
-            <g id="map-zone-4" data-zone="4" class="zone-node" tabindex="0" role="button" aria-label="Zona 4 Ruang Tunggu Utama dan Fasilitas Publik">
-              <rect class="zone-box" x="410" y="152" width="364" height="108" rx="14" fill="#1E3A8A" stroke="#CBD5E1" stroke-width="2.5"/>
-              <rect x="426" y="166" width="84" height="26" rx="7" fill="#FACC15"/>
-              <text x="468" y="184" text-anchor="middle" fill="#0F294A" font-size="13" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">ZONA 4</text>
-              <text x="522" y="184" fill="#FFFFFF" font-size="16" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">
-                Ruang Tunggu &amp; Fasilitas
-              </text>
-              <text x="426" y="214" fill="#FFFFFF" font-size="13" font-weight="500" font-family="Inter, sans-serif">
-                Kursi Tunggu, Musala, ATM &amp; Kios Makan
-              </text>
-              <text x="426" y="236" fill="#FACC15" font-size="13" font-weight="700" font-family="Inter, sans-serif">
-                Toilet Umum &amp; Jalur Akses Kursi Roda
-              </text>
-            </g>
-
-            <!-- ZONA 1: Gerbang Masuk & Drop-off (Bawah Kiri) -->
-            <g id="map-zone-1" data-zone="1" class="zone-node active-zone" tabindex="0" role="button" aria-label="Zona 1 Gerbang Masuk dan Drop-off">
-              <rect class="zone-box" x="26" y="276" width="364" height="108" rx="14" fill="#0F294A" stroke="#FACC15" stroke-width="5"/>
-              <rect x="42" y="290" width="84" height="26" rx="7" fill="#F59E0B"/>
-              <text x="84" y="308" text-anchor="middle" fill="#0F294A" font-size="13" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">ZONA 1</text>
-              <text x="138" y="308" fill="#FFFFFF" font-size="16" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">
-                Gerbang Masuk &amp; Drop-off
-              </text>
-              <text x="42" y="338" fill="#E2E8F0" font-size="13" font-weight="500" font-family="Inter, sans-serif">
-                Akses Masuk Utama &amp; Pos Petugas Dishub
-              </text>
-              <text x="42" y="360" fill="#FACC15" font-size="13" font-weight="700" font-family="Inter, sans-serif">
-                Titik Turun Penumpang Ojek / Taksi / Pengantar
-              </text>
-            </g>
-
-            <!-- ZONA 2: Area Parkir & Pangkalan Angkot (Bawah Kanan) -->
-            <g id="map-zone-2" data-zone="2" class="zone-node" tabindex="0" role="button" aria-label="Zona 2 Area Parkir dan Pangkalan Angkot">
-              <rect class="zone-box" x="410" y="276" width="364" height="108" rx="14" fill="#0F294A" stroke="#CBD5E1" stroke-width="2.5"/>
-              <rect x="426" y="290" width="84" height="26" rx="7" fill="#F59E0B"/>
-              <text x="468" y="308" text-anchor="middle" fill="#0F294A" font-size="13" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">ZONA 2</text>
-              <text x="522" y="308" fill="#FFFFFF" font-size="16" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">
-                Parkir &amp; Pangkalan Angkot
-              </text>
-              <text x="426" y="338" fill="#E2E8F0" font-size="13" font-weight="500" font-family="Inter, sans-serif">
-                Area Parkir Gratis Motor/Mobil Pengantar
-              </text>
-              <text x="426" y="360" fill="#FACC15" font-size="13" font-weight="700" font-family="Inter, sans-serif">
-                Pangkalan Angkot Trayek 05 &amp; Trayek 10
-              </text>
-            </g>
-
-            <!-- OVERLAY ALUR BUS AKDP/AKAP (Zona 1 -> Zona 3 -> Zona 4 -> Zona 5/6) -->
-            <g id="overlay-flow-bus" class="hidden pointer-events-none">
-              <path d="M 208 410 L 208 206 L 592 206 L 592 82 L 240 82" fill="none" stroke="#FACC15" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" class="flow-path-animated"/>
-              <circle cx="208" cy="330" r="14" fill="#F59E0B" stroke="#0F294A" stroke-width="3"/>
-              <text x="208" y="335" text-anchor="middle" fill="#0F294A" font-size="13" font-weight="800">1</text>
-              <circle cx="208" cy="206" r="14" fill="#F59E0B" stroke="#0F294A" stroke-width="3"/>
-              <text x="208" y="211" text-anchor="middle" fill="#0F294A" font-size="13" font-weight="800">2</text>
-              <circle cx="592" cy="206" r="14" fill="#F59E0B" stroke="#0F294A" stroke-width="3"/>
-              <text x="592" y="211" text-anchor="middle" fill="#0F294A" font-size="13" font-weight="800">3</text>
-              <circle cx="592" cy="82" r="14" fill="#F59E0B" stroke="#0F294A" stroke-width="3"/>
-              <text x="592" y="87" text-anchor="middle" fill="#0F294A" font-size="13" font-weight="800">4</text>
-            </g>
-
-            <!-- OVERLAY ALUR ANGKOT (Zona 5/6 -> Zona 4 -> Zona 2 Pangkalan Angkot -> Jalan Raya) -->
-            <g id="overlay-flow-angkot" class="hidden pointer-events-none">
-              <path d="M 592 136 L 592 276 L 592 410" fill="none" stroke="#F59E0B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" class="flow-path-animated"/>
-              <circle cx="592" cy="206" r="14" fill="#FACC15" stroke="#0F294A" stroke-width="3"/>
-              <text x="592" y="211" text-anchor="middle" fill="#0F294A" font-size="13" font-weight="800">A</text>
-              <circle cx="592" cy="330" r="14" fill="#FACC15" stroke="#0F294A" stroke-width="3"/>
-              <text x="592" y="335" text-anchor="middle" fill="#0F294A" font-size="13" font-weight="800">B</text>
-            </g>
-          </svg>
-        </div>
-
-        <!-- Panel Pilihan Cepat Zona 1-6 & Detail Zona (5 Kolom di Desktop) -->
-        <div class="lg:col-span-5 space-y-4">
-          <div class="bg-canvas border border-slate-200 rounded-2xl p-4 space-y-3">
-            <div class="text-xs font-bold uppercase tracking-wider text-muted">
-              Pilihan Cepat Zona 1 – 6:
-            </div>
-            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
-              <button type="button" data-zbtn="1" class="zone-select-btn touch-btn bg-navy-900 text-white font-heading font-bold text-xs px-3 py-2 rounded-xl text-center">
-                Zona 1: Gerbang
-              </button>
-              <button type="button" data-zbtn="2" class="zone-select-btn touch-btn bg-surface hover:bg-slate-100 text-charcoal border border-slate-200 font-heading font-bold text-xs px-3 py-2 rounded-xl text-center">
-                Zona 2: Parkir &amp; Angkot
-              </button>
-              <button type="button" data-zbtn="3" class="zone-select-btn touch-btn bg-surface hover:bg-slate-100 text-charcoal border border-slate-200 font-heading font-bold text-xs px-3 py-2 rounded-xl text-center">
-                Zona 3: Loket Resmi
-              </button>
-              <button type="button" data-zbtn="4" class="zone-select-btn touch-btn bg-surface hover:bg-slate-100 text-charcoal border border-slate-200 font-heading font-bold text-xs px-3 py-2 rounded-xl text-center">
-                Zona 4: Ruang Tunggu
-              </button>
-              <button type="button" data-zbtn="5" class="zone-select-btn touch-btn bg-surface hover:bg-slate-100 text-charcoal border border-slate-200 font-heading font-bold text-xs px-3 py-2 rounded-xl text-center">
-                Zona 5: Peron AKDP
-              </button>
-              <button type="button" data-zbtn="6" class="zone-select-btn touch-btn bg-surface hover:bg-slate-100 text-charcoal border border-slate-200 font-heading font-bold text-xs px-3 py-2 rounded-xl text-center">
-                Zona 6: Peron AKAP
-              </button>
-            </div>
-          </div>
-
-          <!-- Kartu Penjelasan Zona Terpilih -->
-          <div class="bg-navy-900 text-white rounded-2xl p-5 sm:p-6 space-y-4 border border-navy-800 shadow-sm">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span id="detail-zone-badge" class="safe-badge bg-gold-500 text-navy-900 font-heading font-extrabold text-xs px-3 py-1 rounded-lg">
-                ZONA 1 &bull; AREA DEPAN KIRI
-              </span>
-              <span id="detail-zone-hours" class="text-xs font-bold text-gold-400">
-                Aktif 24 Jam
-              </span>
-            </div>
-
-            <h3 id="detail-zone-title" class="card-title text-white">
-              Gerbang Masuk &amp; Drop-off
-            </h3>
-
-            <p id="detail-zone-desc" class="text-slate-200 text-sm leading-relaxed">
-              Pintu akses utama kendaraan dan pejalan kaki dari Jl. Mochamad Yamin No. 48. Dilengkapi Pos Petugas Dinas Perhubungan (Dishub) dan titik drop-off penumpang yang aman.
-            </p>
-
-            <div class="bg-navy-800 border border-gold-400/30 rounded-xl p-3.5 space-y-1">
-              <div class="text-xs font-bold text-gold-400 uppercase">Panduan Arah Penumpang:</div>
-              <p id="detail-zone-guide" class="text-xs sm:text-sm text-white leading-relaxed">
-                Dari gerbang masuk, langsung berjalan ke Gedung Utama (Zona 3) untuk membeli tiket resmi di loket PO, atau ke arah kanan menuju Pangkalan Angkot (Zona 2).
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================================================================== -->
-  <!-- SECTION 3: PENYUSUN RENCANA PERJALANAN (TRIP PLANNER DEDICATED)       -->
-  <!-- ===================================================================== -->
-  <section id="rencana-perjalanan" class="page-section bg-canvas border-b border-slate-200">
-    <div class="max-w-7xl mx-auto space-y-6">
-      <div class="space-y-2">
-        <span class="safe-badge bg-navy-900 text-gold-400 font-heading font-bold text-xs uppercase tracking-wider px-3 py-1 rounded-lg">
-          Kalkulator Ongkos Perjalanan
-        </span>
-        <h2 class="section-title text-navy-900">
-          Penyusun Rencana Perjalanan (Trip Planner)
-        </h2>
-        <p class="text-muted text-sm sm:text-base max-w-2xl">
-          Gabungkan rute angkutan kota (Angkot) dan bus antarkota (AKDP/AKAP) untuk menghitung total perkiraan biaya sesuai jumlah penumpang.
-        </p>
-      </div>
-
-      <div class="bg-surface border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-2xs space-y-5">
-        <!-- Baris Atas: Kontrol Jumlah Penumpang (Tombol 44x44px) -->
-        <div class="mobile-stack sm:flex sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
+        <div class="planner-footer">
           <div>
-            <div class="font-heading font-bold text-navy-900 text-base">Jumlah Penumpang</div>
-            <div class="text-xs text-muted">Sesuaikan jumlah orang untuk menghitung total estimasi ongkos</div>
+            <span style="font-size: 0.8rem; color: #CBD5E1; display: block;">Estimasi Total Biaya Perjalanan:</span>
+            <span class="total-price" id="totalPlanPrice">Rp 0</span>
           </div>
-
-          <div class="flex items-center gap-3 self-start sm:self-auto">
-            <button
-              type="button"
-              id="btn-pax-decrease"
-              aria-label="Kurangi jumlah penumpang"
-              class="w-11 h-11 rounded-xl bg-canvas hover:bg-slate-200 border border-slate-300 font-heading font-extrabold text-lg text-navy-900 flex items-center justify-center shrink-0"
-            >
-              &minus;
-            </button>
-            <div id="pax-count-label" class="min-w-[96px] text-center font-heading font-extrabold text-base text-navy-900 bg-canvas border border-slate-200 px-3 py-2.5 rounded-xl">
-              1 Orang
-            </div>
-            <button
-              type="button"
-              id="btn-pax-increase"
-              aria-label="Tambah jumlah penumpang"
-              class="w-11 h-11 rounded-xl bg-gold-500 hover:bg-gold-400 font-heading font-extrabold text-lg text-navy-900 flex items-center justify-center shrink-0"
-            >
-              +
-            </button>
-          </div>
-        </div>
-
-        <!-- Daftar Rute Terpilih -->
-        <div id="trip-planner-list" class="space-y-3">
-          <!-- Dirender via JavaScript -->
-        </div>
-
-        <!-- Footer Total Biaya & Tombol Salin Ringkasan -->
-        <div class="bg-navy-900 text-white rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div class="space-y-1">
-            <div class="text-xs font-bold uppercase tracking-wider text-gold-400">
-              Total Estimasi Biaya Perjalanan
-            </div>
-            <div id="trip-total-estimate" class="font-heading font-extrabold text-xl sm:text-2xl text-white">
-              Rp 0
-            </div>
-          </div>
-
-          <div class="mobile-stack sm:flex sm:flex-row gap-2.5">
-            <button type="button" id="btn-clear-trip" class="touch-btn mobile-full sm:w-auto bg-navy-800 hover:bg-white/15 text-white border border-white/20 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl">
-              Kosongkan
-            </button>
-            <button type="button" id="btn-copy-trip" class="touch-btn mobile-full sm:w-auto bg-gold-500 hover:bg-gold-400 text-navy-900 font-heading font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-xl">
-              Salin Ringkasan Perjalanan
-            </button>
-          </div>
-        </div>
-
-        <!-- Pesan Status Salin -->
-        <div id="trip-copy-feedback" role="status" aria-live="polite" class="hidden bg-gold-400/30 border border-gold-500 text-navy-900 font-bold text-xs sm:text-sm px-4 py-3 rounded-xl text-center">
-          Ringkasan rencana perjalanan berhasil disalin ke papan klip!
+          <button type="button" class="btn-primary" onclick="copyPlanSummary()">Salin Ringkasan Perjalanan</button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===================================================================== -->
-  <!-- SECTION 4: 6 KARTU FASILITAS PUBLIK & LOKASI RESMI TERMINAL           -->
-  <!-- ===================================================================== -->
-  <section id="fasilitas" class="page-section bg-surface">
-    <div class="max-w-7xl mx-auto space-y-8">
-      <div class="space-y-2">
-        <span class="safe-badge bg-navy-900 text-gold-400 font-heading font-bold text-xs uppercase tracking-wider px-3 py-1 rounded-lg">
-          Layanan &amp; Aksesibilitas
-        </span>
-        <h2 class="section-title text-navy-900">
-          Fasilitas Publik Terminal Ancaran
-        </h2>
-        <p class="text-muted text-sm sm:text-base max-w-2xl">
-          Berbagai fasilitas umum tersedia di area terminal untuk mendukung kenyamanan, keamanan, dan aksesibilitas seluruh penumpang.
+  <!-- FASILITAS & STANDAR KESELAMATAN -->
+  <section class="section section-alt" id="fasilitas">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Hasil Observasi Kondisi Terminal</span>
+        <h2 class="section-title">Fasilitas Publik & Standar Pelayanan</h2>
+        <p class="section-sub">
+          Informasi kondisi fasilitas terminal berdasarkan wawancara petugas pengelola dan pengecekan langsung di lapangan pada 7 Desember 2026.
         </p>
       </div>
 
-      <!-- 6 Kartu Fasilitas Publik -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-        <!-- Fasilitas 1: Loket Resmi -->
-        <div class="bg-canvas border border-slate-200 rounded-2xl p-5 space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <span class="safe-badge bg-navy-900 text-gold-400 font-heading font-bold text-xs px-3 py-1 rounded-lg">
-              Zona 3 &bull; Gedung Utama
-            </span>
-          </div>
-          <h3 class="card-title text-navy-900">Loket Tiket Resmi PO</h3>
-          <p class="text-muted text-sm">
-            Deretan loket resmi terpadu dari berbagai Perusahaan Otobus (PO) yang beroperasi pukul 05.00 – 21.00 WIB untuk menjamin harga tiket resmi dan aman dari calo.
-          </p>
-        </div>
+      <div class="facility-grid">
+        <article class="facility-card">
+          <span class="fac-status">AKTIF & NYAMAN</span>
+          <h3>Ruang Tunggu Keberangkatan</h3>
+          <p>Area duduk luas, bersih, dan aman untuk menunggu jadwal bus siang maupun malam hari dengan pengawasan petugas 24 jam.</p>
+        </article>
 
-        <!-- Fasilitas 2: Ruang Tunggu -->
-        <div class="bg-canvas border border-slate-200 rounded-2xl p-5 space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <span class="safe-badge bg-navy-900 text-gold-400 font-heading font-bold text-xs px-3 py-1 rounded-lg">
-              Zona 4 &bull; Ruang Tunggu
-            </span>
-          </div>
-          <h3 class="card-title text-navy-900">Ruang Tunggu Utama</h3>
-          <p class="text-muted text-sm">
-            Area tunggu beratap teduh dengan kursi penumpang yang rapi serta terhubung langsung dengan jalur peron keberangkatan bus AKDP dan AKAP.
-          </p>
-        </div>
+        <article class="facility-card">
+          <span class="fac-status">WAJIB KESELAMATAN</span>
+          <h3>Inspeksi Ramp Check Bus</h3>
+          <p>Setiap armada bus wajib menjalani pemeriksaan kelaikan teknis (rem, ban, palu pemecah kaca, APAR) sebelum diizinkan berangkat.</p>
+        </article>
 
-        <!-- Fasilitas 3: Area Parkir Gratis -->
-        <div class="bg-canvas border border-slate-200 rounded-2xl p-5 space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <span class="safe-badge bg-navy-900 text-gold-400 font-heading font-bold text-xs px-3 py-1 rounded-lg">
-              Zona 2 &bull; Area Depan
-            </span>
-          </div>
-          <h3 class="card-title text-navy-900">Area Parkir Gratis</h3>
-          <p class="text-muted text-sm">
-            Lahan parkir luas dan bebas biaya retribusi bagi sepeda motor maupun mobil keluarga yang mengantar atau menjemput penumpang.
-          </p>
-        </div>
+        <article class="facility-card">
+          <span class="fac-status">TERSEDIA & BAIK</span>
+          <h3>Musala & Toilet Umum</h3>
+          <p>Fasilitas ibadah musala dan toilet penumpang tersedia di area gedung utama dalam kondisi bersih dan terawat baik.</p>
+        </article>
 
-        <!-- Fasilitas 4: Toilet & Akses Kursi Roda -->
-        <div class="bg-canvas border border-slate-200 rounded-2xl p-5 space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <span class="safe-badge bg-gold-500 text-navy-900 font-heading font-extrabold text-xs px-3 py-1 rounded-lg">
-              Zona 4 &bull; Aksesibilitas Kursi Roda
-            </span>
-          </div>
-          <h3 class="card-title text-navy-900">Toilet &amp; Akses Kursi Roda</h3>
-          <p class="text-muted text-sm">
-            Toilet umum bersih yang dilengkapi fasilitas aksesibilitas bagi pengguna kursi roda serta jalur landai yang memudahkan mobilitas lansia dan disabilitas.
-          </p>
-        </div>
+        <article class="facility-card">
+          <span class="fac-status">TERINTEGRASI DIGITAL</span>
+          <h3>Sistem TOS, Mitra Darat & IG</h3>
+          <p>Pendataan armada memakai Terminal Online System (TOS). Calon penumpang dapat menanyakan jadwal langsung lewat IG @tta_kertawangunan.</p>
+        </article>
 
-        <!-- Fasilitas 5: Musala -->
-        <div class="bg-canvas border border-slate-200 rounded-2xl p-5 space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <span class="safe-badge bg-navy-900 text-gold-400 font-heading font-bold text-xs px-3 py-1 rounded-lg">
-              Zona 4 &bull; Area Ibadah
-            </span>
-          </div>
-          <h3 class="card-title text-navy-900">Musala Bersih</h3>
-          <p class="text-muted text-sm">
-            Tempat ibadah yang bersih, tenang, dan dilengkapi tempat wudu terpisah yang mudah dijangkau dari ruang tunggu utama terminal.
-          </p>
-        </div>
+        <article class="facility-card">
+          <span class="fac-status">LANGSUNG DI LOKASI</span>
+          <h3>Loket Agen Resmi PO</h3>
+          <p>Berbagai agen PO bersiaga di terminal untuk informasi tarif terbaru, servis makan (rute Jateng/Jatim), serta koordinasi perubahan jadwal.</p>
+        </article>
 
-        <!-- Fasilitas 6: ATM & Kios Makanan -->
-        <div class="bg-canvas border border-slate-200 rounded-2xl p-5 space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <span class="safe-badge bg-navy-900 text-gold-400 font-heading font-bold text-xs px-3 py-1 rounded-lg">
-              Zona 4 &bull; Area Komersial
-            </span>
-          </div>
-          <h3 class="card-title text-navy-900">ATM &amp; Kios Makanan</h3>
-          <p class="text-muted text-sm">
-            Tersedia mesin ATM untuk penarikan tunai serta deretan warung makan dan kios kebutuhan perjalanan selama menunggu jadwal keberangkatan.
-          </p>
-        </div>
-      </div>
-
-      <!-- Kartu Alamat Resmi & Salin Alamat Lengkap -->
-      <div class="bg-navy-900 text-white rounded-2xl p-5 sm:p-7 border border-navy-800 space-y-4">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div class="space-y-1.5">
-            <span class="safe-badge bg-gold-500 text-navy-900 font-heading font-extrabold text-xs px-3 py-1 rounded-lg">
-              ALAMAT LENGKAP TERMINAL
-            </span>
-            <h3 class="card-title text-white pt-1">
-              Terminal Tipe A Kertawangunan (Terminal Ancaran)
-            </h3>
-            <p id="official-terminal-address" class="text-slate-200 text-sm sm:text-base">
-              Jl. Mochamad Yamin No. 48, Desa Babakanreuma/Kertawangunan, Kec. Sindangagung, Kab. Kuningan, Jawa Barat 45573
-            </p>
-          </div>
-
-          <div class="mobile-stack sm:flex sm:flex-row gap-3 shrink-0">
-            <button type="button" id="btn-copy-full-address" class="touch-btn mobile-full sm:w-auto bg-gold-500 hover:bg-gold-400 text-navy-900 font-heading font-extrabold text-sm px-5 py-3 rounded-xl">
-              Salin Alamat Lengkap
-            </button>
-            <a href="https://maps.google.com/?q=Terminal+Tipe+A+Kertawangunan+Kuningan" target="_blank" rel="noopener noreferrer" class="touch-btn mobile-full sm:w-auto bg-navy-800 hover:bg-white/15 text-white border border-white/25 font-heading font-bold text-sm px-5 py-3 rounded-xl">
-              Buka di Google Maps
-            </a>
-          </div>
-        </div>
-
-        <div id="address-copy-feedback" role="status" aria-live="polite" class="hidden bg-gold-500 text-navy-900 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl text-center">
-          Alamat lengkap Terminal Ancaran berhasil disalin!
-        </div>
+        <article class="facility-card highlight">
+          <span class="fac-status pending">CATATAN OBSERVASI: DALAM PENGUSULAN</span>
+          <h3>Sarana Khusus Penyandang Disabilitas</h3>
+          <p>Berdasarkan konfirmasi pengelola terminal, fasilitas khusus disabilitas saat ini <strong>belum tersedia</strong> dan sedang dalam tahap pengusulan pengadaan.</p>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- ===================================================================== -->
-  <!-- FOOTER (DENGAN PADDING BOTTOM AMAN UNTUK MOBILE)                      -->
-  <!-- ===================================================================== -->
-  <footer class="bg-navy-900 text-slate-300 border-t border-navy-800 px-4 md:px-8 pt-8 pb-20">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs sm:text-sm">
-      <div class="space-y-1">
-        <div class="font-heading font-bold text-white text-base">
-          Portal Panduan &amp; Informasi Digital Terminal Ancaran
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Terminal Tipe A Kertawangunan (Terminal Ancaran)</h3>
+          <p>Jl. Mochamad Yamin No. 48, Desa Kertawangunan / Babakanreuma, Kec. Sindangagung, Kabupaten Kuningan, Jawa Barat 45573.</p>
+          <p>Dikelola oleh Kementerian Perhubungan RI — Unit Organisasi BPTD Kelas II Jawa Barat.</p>
+          <button type="button" class="btn-primary" onclick="copyAddress()">Salin Alamat Lengkap</button>
         </div>
-        <p class="text-slate-400">
-          Proyek Kelompok Desain Grafis &bull; Program Studi S1 Sistem Informasi, Universitas Kuningan.
-        </p>
+        <div>
+          <h3>Sumber Data & Kredit Proyek</h3>
+          <p>• Data Primer: Wawancara Petugas Terminal, Sopir Bus AKDP, & Penumpang (7 Desember 2026).</p>
+          <p>• Data Sekunder: Banner Resmi PO Primajasa, Sugeng Rahayu, PO Harapan Kita, & Arsip IG Resmi TTA Kertawangunan.</p>
+        </div>
       </div>
-
-      <button type="button" id="btn-footer-brief" class="touch-btn mobile-full sm:w-auto bg-navy-800 hover:bg-gold-500 hover:text-navy-900 text-gold-400 border border-gold-400/30 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-colors">
-        Spesifikasi Design Brief
-      </button>
+      <div class="footer-bottom">
+        <span>Proyek Kelompok Desain Grafis — S1 Sistem Informasi Universitas Kuningan</span>
+        <span>Palet: Navy #0F294A • Emas #F59E0B • Terang #F8FAFC • Charcoal #1E293B</span>
+      </div>
     </div>
   </footer>
 
-  <!-- ===================================================================== -->
-  <!-- MODAL SPESIFIKASI DESIGN BRIEF (MAX-HEIGHT 85VH, WIDTH 92VW)          -->
-  <!-- ===================================================================== -->
-  <div id="design-brief-modal" role="dialog" aria-modal="true" aria-labelledby="modal-brief-heading" class="hidden fixed inset-0 z-50 bg-charcoal/75 backdrop-blur-xs flex items-center justify-center p-3">
-    <div class="bg-surface border border-slate-200 rounded-2xl w-[92vw] max-w-2xl max-h-[85vh] overflow-y-auto shadow-2xl">
-      <!-- Header Modal Sticky -->
-      <div class="sticky top-0 z-10 bg-navy-900 text-white px-4 sm:px-6 py-4 flex items-center justify-between gap-3 border-b border-navy-800">
-        <div>
-          <div class="text-[11px] font-bold uppercase tracking-wider text-gold-400">
-            Ketentuan Teknis Proyek
-          </div>
-          <h3 id="modal-brief-heading" class="font-heading font-extrabold text-base sm:text-lg text-white">
-            Spesifikasi Design Brief
-          </h3>
-        </div>
-        <button type="button" id="btn-close-brief-modal" aria-label="Tutup Modal" class="touch-btn w-11 h-11 rounded-xl bg-navy-800 hover:bg-gold-500 hover:text-navy-900 text-white shrink-0">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
+  <!-- MODAL DESIGN BRIEF -->
+  <div class="modal-backdrop" id="briefModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modalTitle" style="color: var(--navy-dark);">Spesifikasi Teknis Design Brief</h3>
+        <button type="button" class="btn-remove" onclick="closeBriefModal()">Tutup ✕</button>
       </div>
-
-      <!-- Isi Modal -->
-      <div class="p-4 sm:p-6 space-y-6">
-        <div class="space-y-3">
-          <h4 class="font-heading font-bold text-navy-900 text-sm sm:text-base">
-            1. Palet 4 Warna Utama (Proporsi 60–30–10)
-          </h4>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
-            <div class="border border-slate-200 rounded-xl p-3 flex items-center gap-3">
-              <div class="w-11 h-11 rounded-lg bg-[#0F294A] shrink-0 border border-slate-300"></div>
-              <div>
-                <div class="font-heading font-bold text-navy-900">1. Biru Navy (Primary)</div>
-                <div class="font-mono text-muted">#0F294A &amp; #1E3A8A</div>
-              </div>
-            </div>
-            <div class="border border-slate-200 rounded-xl p-3 flex items-center gap-3">
-              <div class="w-11 h-11 rounded-lg bg-[#F59E0B] shrink-0 border border-slate-300"></div>
-              <div>
-                <div class="font-heading font-bold text-navy-900">2. Kuning Emas (Accent)</div>
-                <div class="font-mono text-muted">#F59E0B &amp; #FACC15</div>
-              </div>
-            </div>
-            <div class="border border-slate-200 rounded-xl p-3 flex items-center gap-3">
-              <div class="w-11 h-11 rounded-lg bg-[#F8FAFC] shrink-0 border border-slate-300"></div>
-              <div>
-                <div class="font-heading font-bold text-navy-900">3. Putih / Abu Terang</div>
-                <div class="font-mono text-muted">#F8FAFC &amp; #FFFFFF</div>
-              </div>
-            </div>
-            <div class="border border-slate-200 rounded-xl p-3 flex items-center gap-3">
-              <div class="w-11 h-11 rounded-lg bg-[#1E293B] shrink-0 border border-slate-300"></div>
-              <div>
-                <div class="font-heading font-bold text-navy-900">4. Charcoal (Text)</div>
-                <div class="font-mono text-muted">#1E293B &amp; #475569</div>
-              </div>
-            </div>
-          </div>
+      <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 10px;">
+        Desain website dan poster infografis ini mematuhi batasan teknis kelompok (4 warna utama & maksimal 2 jenis font):
+      </p>
+      <div class="swatch-grid">
+        <div class="swatch">
+          <div class="swatch-color" style="background-color: #0F294A;"></div>
+          <strong>Biru Navy (Primary)</strong><br />#0F294A / #1E3A8A
         </div>
-
-        <div class="space-y-3 pt-4 border-t border-slate-200">
-          <h4 class="font-heading font-bold text-navy-900 text-sm sm:text-base">
-            2. Tipografi Google Fonts (Maksimal 2 Font)
-          </h4>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div class="bg-canvas border border-slate-200 rounded-xl p-3.5">
-              <div class="text-xs font-bold text-navy-800">Judul / Headline</div>
-              <div class="font-heading font-extrabold text-lg text-navy-900">Plus Jakarta Sans</div>
-              <p class="text-xs text-muted mt-1">Digunakan pada judul utama, subjudul, dan tombol aksi.</p>
-            </div>
-            <div class="bg-canvas border border-slate-200 rounded-xl p-3.5">
-              <div class="text-xs font-bold text-navy-800">Isi Teks / Body Copy</div>
-              <div class="font-sans font-semibold text-lg text-charcoal">Inter</div>
-              <p class="text-xs text-muted mt-1">Digunakan pada rincian rute, tabel tarif, dan keterangan fasilitas.</p>
-            </div>
-          </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background-color: #F59E0B;"></div>
+          <strong>Kuning Emas (Accent)</strong><br />#F59E0B / #FACC15
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background-color: #F8FAFC;"></div>
+          <strong>Putih / Abu Terang (60%)</strong><br />#F8FAFC / #FFFFFF
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background-color: #1E293B;"></div>
+          <strong>Charcoal (Text)</strong><br />#1E293B / #475569
         </div>
       </div>
+      <p style="font-size: 0.85rem; margin-top: 10px;">
+        <strong>Tipografi (2 Font):</strong> <em>Plus Jakarta Sans</em> (Judul/Headline) & <em>Inter</em> (Isi Teks/Tabel).
+      </p>
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- JAVASCRIPT INTERAKTIF                                                 -->
-  <!-- ===================================================================== -->
+  <!-- TOAST -->
+  <div class="toast" id="toastMsg"></div>
+
   <script>
-    // -----------------------------------------------------------------------
-    // 1. DATA LENGKAP RUTE & ESTIMASI TARIF TERMINAL ANCARAN
-    // -----------------------------------------------------------------------
-    const ROUTES_DB = [
-      {
-        id: 'angkot-05',
-        category: 'ANGKOT',
-        categoryLabel: 'Angkot (Dalam Kota)',
-        destination: 'Trayek 05: Terminal Ancaran – Cirendang',
-        keywords: 'angkot trayek 05 cirendang kampus uniku dalam kota kuningan',
-        operators: ['Angkot Trayek 05'],
-        corridor: 'Terminal Ancaran – Jl. Raya Cirendang – Kawasan Kampus',
-        minFare: 5000,
-        maxFare: 7000,
-        fareText: 'Rp5.000 – Rp7.000',
-        schedule: '05.30 – 18.30 WIB (Setiap ±10 menit)',
-        zoneId: '2',
-        zoneName: 'Zona 2 • Pangkalan Angkot'
-      },
-      {
-        id: 'angkot-10',
-        category: 'ANGKOT',
-        categoryLabel: 'Angkot (Dalam Kota)',
-        destination: 'Trayek 10: Terminal Ancaran – Pusat Kota Kuningan',
-        keywords: 'angkot trayek 10 pusat kota taman kota kuningan dalam kota',
-        operators: ['Angkot Trayek 10'],
-        corridor: 'Terminal Ancaran – Jl. Mochamad Yamin – Taman Kota – Pusat Kota Kuningan',
-        minFare: 5000,
-        maxFare: 7000,
-        fareText: 'Rp5.000 – Rp7.000',
-        schedule: '05.30 – 18.30 WIB (Setiap ±10 menit)',
-        zoneId: '2',
-        zoneName: 'Zona 2 • Pangkalan Angkot'
-      },
-      {
-        id: 'akdp-cirebon',
-        category: 'AKDP',
-        categoryLabel: 'Bus AKDP (Jawa Barat)',
-        destination: 'Cirebon (Terminal Harjamukti)',
-        keywords: 'cirebon harjamukti cilimus sumber akdp jawa barat',
-        operators: ['Bus Sedang & Elf Jurusan Kuningan – Cirebon'],
-        corridor: 'Via Cilimus – Sumber – Terminal Harjamukti Cirebon',
-        minFare: 15000,
-        maxFare: 25000,
-        fareText: 'Rp15.000 – Rp25.000',
-        schedule: '05.00 – 20.00 WIB (Setiap ±15–20 menit)',
-        zoneId: '5',
-        zoneName: 'Zona 5 • Peron Bus AKDP'
-      },
+    /* ==========================================================================
+       DATA RUTE RIIL HASIL RISET LAPANGAN (7 DES 2026) & ARSIP IG RESMI
+       ========================================================================== */
+    const ROUTES_DATA = [
       {
         id: 'akdp-bandung',
         category: 'AKDP',
-        categoryLabel: 'Bus AKDP (Jawa Barat)',
-        destination: 'Bandung (Cicaheum / Leuwi Panjang)',
-        keywords: 'bandung cicaheum leuwi panjang kadipaten sumedang damri akdp',
-        operators: ['DAMRI'],
-        corridor: 'Via Kadipaten – Sumedang / Tol Cisumdawu – Bandung',
-        minFare: 75000,
-        maxFare: 110000,
-        fareText: 'Rp75.000 – Rp110.000',
-        schedule: '05.00 – 19.00 WIB (Keberangkatan terjadwal)',
-        zoneId: '5',
-        zoneName: 'Zona 5 • Peron Bus AKDP'
+        badgeClass: 'akdp',
+        modaLabel: 'AKDP • Jawa Barat',
+        source: 'Foto Banner Loket (7 Des 2026)',
+        title: 'Kuningan – Cirebon – Sumedang – Bandung',
+        po: 'PO Primajasa (AC Ekonomi Seat 2-3)',
+        points: 'Cirebon (Rp 20rb), Sumedang (Rp 45rb), Cileunyi (Rp 60rb), Bandung (Rp 65rb)',
+        schedule: '04.30 – 17.30 WIB (Berlaku sejak 1 Okt 2026)',
+        note: 'Tersedia grup WhatsApp layanan rute Bandung–Cirebon–Kuningan; tiket bayar tunai.',
+        priceDisplay: 'Rp 20.000 – Rp 65.000',
+        priceNumeric: 65000,
+        zone: 3
       },
       {
-        id: 'akdp-bekasi',
-        category: 'AKDP',
-        categoryLabel: 'Bus AKDP (Jawa Barat)',
-        destination: 'Bekasi (Terminal Induk Bekasi / Cikarang)',
-        keywords: 'bekasi cikarang cipali primajasa luragung jaya group luragung termuda akdp',
-        operators: ['Primajasa', 'Luragung Jaya Group', 'Luragung Termuda'],
-        corridor: 'Via Cirebon – Tol Cipali – Cikarang – Bekasi',
-        minFare: 95000,
-        maxFare: 135000,
-        fareText: 'Rp95.000 – Rp135.000',
-        schedule: '05.00 – 21.00 WIB (Setiap ±30–45 menit)',
-        zoneId: '5',
-        zoneName: 'Zona 5 • Peron Bus AKDP'
+        id: 'akap-surabaya-sr',
+        category: 'AKAP-Timur',
+        badgeClass: '',
+        modaLabel: 'AKAP • Jalur Tengah/Selatan',
+        source: 'Foto Banner Agen (7 Des 2026)',
+        title: 'Kuningan – Semarang – Solo – Madiun – Surabaya',
+        po: 'Bis Cepat Sugeng Rahayu',
+        points: 'Cirebon (25rb), Tegal (65rb), Semarang (130rb), Solo (175rb), Madiun (235rb), Surabaya (275rb)',
+        schedule: '03.45, 06.15, 07.45, 11.45 WIB & Sore',
+        note: 'Tarif tujuan Semarang ke timur sudah termasuk servis makan 1x.',
+        priceDisplay: 'Rp 25.000 – Rp 275.000',
+        priceNumeric: 275000,
+        zone: 5
       },
       {
-        id: 'akdp-bogor',
-        category: 'AKDP',
-        categoryLabel: 'Bus AKDP (Jawa Barat)',
-        destination: 'Bogor (Baranangsiang / Cibinong)',
-        keywords: 'bogor baranangsiang cibinong jagorawi setia negara luragung jaya group akdp',
-        operators: ['Setia Negara', 'Luragung Jaya Group'],
-        corridor: 'Via Tol Cipali – Tol Jagorawi – Bogor',
-        minFare: 110000,
-        maxFare: 150000,
-        fareText: 'Rp110.000 – Rp150.000',
-        schedule: '05.00 – 20.30 WIB (Pagi hingga malam)',
-        zoneId: '5',
-        zoneName: 'Zona 5 • Peron Bus AKDP'
+        id: 'akap-jember-hk',
+        category: 'AKAP-Timur',
+        badgeClass: '',
+        modaLabel: 'AKAP • Jalur Pantura',
+        source: 'Foto Banner Agen (7 Des 2026)',
+        title: 'Kuningan – Kudus – Tuban – Surabaya – Jember',
+        po: 'PO Harapan Kita (Bus Cepat Pantura)',
+        points: 'Semarang (120rb), Kudus (140rb), Tuban (190rb), Surabaya (220rb), Probolinggo (265rb), Jember (285rb)',
+        schedule: 'Keberangkatan Siang (±12.20 WIB)',
+        note: 'Melayani koridor lintas Pantura Jawa Tengah hingga ujung timur Jawa Timur.',
+        priceDisplay: 'Rp 120.000 – Rp 285.000',
+        priceNumeric: 285000,
+        zone: 5
       },
       {
         id: 'akap-jakarta',
-        category: 'AKAP',
-        categoryLabel: 'Bus AKAP (Luar Provinsi)',
-        destination: 'Jakarta & Jabodetabek (Kp. Rambutan, Kalideres, Pulo Gebang)',
-        keywords: 'jakarta jabodetabek kampung rambutan kalideres pulo gebang tangerang primajasa luragung jaya group luragung termuda sahabat bhinneka sangkuriang akap',
-        operators: ['Primajasa', 'Luragung Jaya Group', 'Luragung Termuda', 'Sahabat', 'Bhinneka Sangkuriang'],
-        corridor: 'Via Cirebon – Tol Cipali – Jakarta & Jabodetabek',
-        minFare: 100000,
-        maxFare: 150000,
-        fareText: 'Rp100.000 – Rp150.000',
-        schedule: '05.00 – 21.00 WIB (Loket) • Armada malam tersedia',
-        zoneId: '6',
-        zoneName: 'Zona 6 • Peron Bus AKAP'
+        category: 'AKAP-Barat',
+        badgeClass: '',
+        modaLabel: 'AKAP • DKI Jakarta',
+        source: 'Arsip IG Resmi TTA',
+        title: 'Kuningan – Jakarta (66 Jadwal / Hari)',
+        po: 'Primajasa, Luragung Group, Setia Negara, Sahabat, Sinar Jaya, Dipasena',
+        points: 'Lebak Bulus, Pulogebang, Grogol, Kalideres, Tj. Priok, Kemayoran, Mangga Besar, Galur, Ps. Minggu',
+        schedule: '04.30 – 23.00 WIB (Keberangkatan Hampir Tiap 15–30 Menit)',
+        note: 'Mayoritas tarif Rp 110.000 – Rp 130.000 tergantung terminal tujuan & kelas armada.',
+        priceDisplay: 'Rp 100.000 – Rp 150.000',
+        priceNumeric: 120000,
+        zone: 5
       },
       {
-        id: 'akap-yogyakarta',
-        category: 'AKAP',
-        categoryLabel: 'Bus AKAP (Luar Provinsi)',
-        destination: 'Yogyakarta (Terminal Giwangan)',
-        keywords: 'yogyakarta jogja giwangan citra adi lancar eka sugeng rahayu akap',
-        operators: ['Citra Adi Lancar', 'Eka', 'Sugeng Rahayu'],
-        corridor: 'Via Jalur Selatan / Tol Trans Jawa – Yogyakarta',
-        minFare: 180000,
-        maxFare: 260000,
-        fareText: 'Rp180.000 – Rp260.000',
-        schedule: 'Loket 05.00 – 21.00 WIB • Berangkat Sore & Malam',
-        zoneId: '6',
-        zoneName: 'Zona 6 • Peron Bus AKAP'
+        id: 'akap-tangerang',
+        category: 'AKAP-Barat',
+        badgeClass: '',
+        modaLabel: 'AKAP • Banten / Tangerang',
+        source: 'Arsip IG Resmi TTA',
+        title: 'Kuningan – Tangerang – Pamulang – Ciledug',
+        po: 'Putra Luragung, Luragung Termuda, Bintang Luragung, Luragung Jaya Utama',
+        points: 'Terminal Poris Plawad Tangerang, Pamulang, Ciledug',
+        schedule: '8 Jadwal / Hari (01.30, 07.40, 08.00, 08.45, 09.15, 13.20, 13.30, 16.20 WIB)',
+        note: 'Tersedia keberangkatan dini hari pukul 01.30 WIB maupun pagi hingga sore.',
+        priceDisplay: 'Rp 110.000 – Rp 130.000',
+        priceNumeric: 120000,
+        zone: 5
       },
       {
-        id: 'akap-surabaya',
-        category: 'AKAP',
-        categoryLabel: 'Bus AKAP (Luar Provinsi)',
-        destination: 'Surabaya (Terminal Purabaya / Bungurasih)',
-        keywords: 'surabaya purabaya bungurasih jawa timur eka sugeng rahayu citra adi lancar akap',
-        operators: ['Eka', 'Sugeng Rahayu', 'Citra Adi Lancar'],
-        corridor: 'Via Tol Trans Jawa – Solo – Ngawi – Surabaya',
-        minFare: 240000,
-        maxFare: 320000,
-        fareText: 'Rp240.000 – Rp320.000',
-        schedule: 'Loket 05.00 – 21.00 WIB • Berangkat Sore & Malam',
-        zoneId: '6',
-        zoneName: 'Zona 6 • Peron Bus AKAP'
+        id: 'akap-merak',
+        category: 'AKAP-Barat',
+        badgeClass: '',
+        modaLabel: 'AKAP • Pelabuhan Merak',
+        source: 'Arsip IG Resmi TTA',
+        title: 'Kuningan – Terminal Merak (8 Jadwal / Hari)',
+        po: 'PO Sahabat (7 Jadwal) & PO Bhinneka (1 Jadwal)',
+        points: 'Koridor Tol Cipali – Serang – Cilegon – Pelabuhan Merak',
+        schedule: '06.10, 06.30, 06.50, 07.00, 07.45, 08.10, 19.00, 21.30 WIB',
+        note: 'Koneksi langsung bagi penumpang penyeberangan menuju Pulau Sumatra.',
+        priceDisplay: 'Rp 120.000',
+        priceNumeric: 120000,
+        zone: 5
+      },
+      {
+        id: 'akap-jogja',
+        category: 'AKAP-Timur',
+        badgeClass: '',
+        modaLabel: 'AKAP • DI Yogyakarta',
+        source: 'Arsip IG Resmi TTA',
+        title: 'Kuningan – Yogyakarta (2 Jadwal / Hari)',
+        po: 'PO Citra Adi Lancar',
+        points: 'Koridor Jalur Selatan menuju Terminal Giwangan / Yogyakarta',
+        schedule: 'Pagi 07.00 WIB & Malam 19.00 WIB',
+        note: 'Pilihan perjalanan pagi maupun malam hari ke Yogyakarta.',
+        priceDisplay: 'Rp 180.000',
+        priceNumeric: 180000,
+        zone: 5
+      },
+      {
+        id: 'angkot-05-10',
+        category: 'Angkot',
+        badgeClass: 'angkot',
+        modaLabel: 'Angkutan Kota (Angkot)',
+        source: 'Data Sekunder Penghubung',
+        title: 'Trayek 05 & 10: Terminal – Pusat Kota – Cirendang',
+        po: 'Angkutan Perkotaan Kabupaten Kuningan',
+        points: 'Terminal Kertawangunan – Pusat Kota Kuningan – Area Kampus UNIKU – Cirendang',
+        schedule: 'Pagi hingga Sore / Malam (Menyesuaikan Arus Penumpang)',
+        note: 'Moda penghubung utama mahasiswa dan warga dari/menuju dalam kota Kuningan.',
+        priceDisplay: 'Rp 5.000 – Rp 8.000',
+        priceNumeric: 6000,
+        zone: 6
       }
     ];
 
-    // -----------------------------------------------------------------------
-    // 2. DATA 6 ZONA INTERAKTIF TERMINAL ANCARAN
-    // -----------------------------------------------------------------------
     const ZONES_INFO = {
-      '1': {
-        badge: 'ZONA 1 • AREA DEPAN KIRI',
-        hours: 'Aktif 24 Jam',
-        title: 'Gerbang Masuk & Drop-off',
-        desc: 'Pintu akses utama kendaraan dan pejalan kaki dari Jl. Mochamad Yamin No. 48. Dilengkapi Pos Petugas Dinas Perhubungan (Dishub) serta titik turun penumpang (drop-off) yang aman.',
-        guide: 'Dari gerbang masuk, langsung berjalan ke Gedung Utama (Zona 3) untuk membeli tiket resmi di loket PO, atau ke arah kanan menuju Pangkalan Angkot (Zona 2).'
+      1: {
+        badge: 'ZONA 1 DARI 6',
+        title: 'Gerbang Utama & Pengaturan Lintas',
+        desc: 'Akses masuk kendaraan bus, angkot, dan penumpang dari Jl. Mochamad Yamin. Petugas pengaturan lintas berjaga di depan untuk mengendalikan arus kendaraan agar masuk teratur.',
+        tip: 'Panduan Lapangan: Penumpang yang baru turun di depan gerbang dapat langsung menemui petugas berseragam untuk menanyakan posisi peron bus.'
       },
-      '2': {
-        badge: 'ZONA 2 • AREA DEPAN KANAN',
-        hours: 'Aktif 24 Jam (Angkot 05.30–18.30)',
-        title: 'Area Parkir & Pangkalan Angkot',
-        desc: 'Menyediakan area parkir gratis bagi sepeda motor dan mobil pengantar, sekaligus pangkalan resmi Angkot Trayek 05 (arah Cirendang) dan Angkot Trayek 10 (arah Pusat Kota Kuningan).',
-        guide: 'Bagi penumpang yang baru turun dari bus luar kota, berjalanlah ke area depan kanan ini untuk melanjutkan perjalanan ke dalam kota Kuningan.'
+      2: {
+        badge: 'ZONA 2 DARI 6',
+        title: 'Pos Informasi & Pencatatan TOS / Mitra Darat',
+        desc: 'Pos petugas informasi dan petugas pencatat arus kedatangan/keberangkatan armada serta jumlah penumpang menggunakan sistem digital Terminal Online System (TOS) dan Mitra Darat.',
+        tip: 'Panduan Lapangan: Petugas di zona ini siap membantu mengarahkan penumpang baru dan memandu penumpang yang belum mengetahui jalur tujuannya.'
       },
-      '3': {
-        badge: 'ZONA 3 • GEDUNG UTAMA KIRI',
-        hours: 'Loket Resmi 05.00 – 21.00 WIB',
-        title: 'Deretan Loket Tiket Resmi PO',
-        desc: 'Pusat penjualan tiket resmi berbagai Perusahaan Otobus (DAMRI, Primajasa, Luragung Jaya Group, Luragung Termuda, Setia Negara, Sahabat, Bhinneka Sangkuriang, Citra Adi Lancar, Eka, Sugeng Rahayu).',
-        guide: 'Selalu beli tiket di dalam loket resmi ini agar mendapatkan harga standar dan terhindar dari calo. Setelah bertiket, menuju Ruang Tunggu (Zona 4).'
+      3: {
+        badge: 'ZONA 3 DARI 6',
+        title: 'Deretan Loket & Agen Resmi PO Bus',
+        desc: 'Area agen resmi berbagai Perusahaan Otobus (Primajasa, Sugeng Rahayu, Harapan Kita, Luragung Group, Sahabat, dll.) untuk pengecekan tarif terbaru dan pembelian tiket.',
+        tip: 'Panduan Lapangan: Pengelola mengarahkan penumpang mengecek tarif pasti langsung ke loket agen resmi guna menghindari selisih harga.'
       },
-      '4': {
-        badge: 'ZONA 4 • GEDUNG UTAMA KANAN',
-        hours: 'Aktif 24 Jam',
-        title: 'Ruang Tunggu Utama & Fasilitas Publik',
-        desc: 'Ruang tunggu penumpang yang nyaman dan teduh, terintegrasi langsung dengan Toilet Umum ramah kursi roda, Musala bersih, mesin ATM, serta warung makan dan kios.',
-        guide: 'Akses menuju Peron Keberangkatan Bus AKDP (Zona 5) dan Bus AKAP (Zona 6) berada tepat di sisi belakang ruang tunggu tanpa tangga terjal.'
+      4: {
+        badge: 'ZONA 4 DARI 6',
+        title: 'Ruang Tunggu Keberangkatan & Fasilitas',
+        desc: 'Ruang tunggu utama penumpang yang bersih dan nyaman, dilengkapi akses ke musala, toilet umum, serta kios makanan dan kebutuhan perjalanan.',
+        tip: 'Panduan Lapangan: Penjagaan petugas aktif 24 jam penuh sehingga penumpang aman menunggu keberangkatan pagi maupun malam.'
       },
-      '5': {
-        badge: 'ZONA 5 • PERON BELAKANG KIRI',
-        hours: 'Aktif 24 Jam',
-        title: 'Peron Keberangkatan Bus AKDP',
-        desc: 'Area parkir dan titik naik bus Antarkota Dalam Provinsi (AKDP) untuk tujuan wilayah Jawa Barat, meliputi Cirebon, Bandung, Bekasi, dan Bogor.',
-        guide: 'Periksa papan jurusan di kaca depan bus dan cocokkan dengan nama PO pada tiket resmi Anda sebelum naik.'
+      5: {
+        badge: 'ZONA 5 DARI 6',
+        title: 'Peron Keberangkatan Bus & Area Ramp Check',
+        desc: 'Jalur parkir dan naik penumpang bus AKDP maupun AKAP sesuai koridor kota tujuan. Sebelum diberangkatkan, setiap bus wajib menjalani pemeriksaan kelaikan teknis (ramp check).',
+        tip: 'Panduan Lapangan: Pastikan naik bus yang sudah selesai menjalani ramp check dan terparkir di jalur sesuai kota tujuan pada tiket Anda.'
       },
-      '6': {
-        badge: 'ZONA 6 • PERON BELAKANG KANAN',
-        hours: 'Aktif 24 Jam',
-        title: 'Peron Keberangkatan Bus AKAP',
-        desc: 'Area parkir dan titik naik bus Antarkota Antarprovinsi (AKAP) jarak jauh untuk tujuan Jakarta & Jabodetabek serta wilayah Jawa Tengah dan Jawa Timur (Yogyakarta & Surabaya).',
-        guide: 'Untuk keberangkatan malam hari menuju Yogyakarta atau Surabaya, pastikan tiba 30–60 menit lebih awal di area peron ini.'
+      6: {
+        badge: 'ZONA 6 DARI 6',
+        title: 'Pangkalan Angkot & Area Parkir',
+        desc: 'Area tunggu angkutan perkotaan (seperti jalur 05 dan 10) yang menghubungkan terminal dengan pusat kota Kuningan, area kampus, dan Cirendang, serta area parkir kendaraan.',
+        tip: 'Panduan Lapangan: Bagi penumpang yang baru tiba dari luar kota menuju pusat kota Kuningan, langsung menuju zona ini untuk naik angkot sambungan.'
       }
     };
 
-    // -----------------------------------------------------------------------
-    // 3. JAM REAL-TIME WIB & STATUS LOKET RESMI
-    // -----------------------------------------------------------------------
-    function refreshWibClock() {
-      const now = new Date();
-      const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
-      const wib = new Date(utcMs + 7 * 3600000);
-
-      const h = wib.getHours();
-      const hh = String(h).padStart(2, '0');
-      const mm = String(wib.getMinutes()).padStart(2, '0');
-      const ss = String(wib.getSeconds()).padStart(2, '0');
-
-      const isLoketOpen = h >= 5 && h < 21;
-      const clockString = `${hh}:${mm}:${ss} WIB`;
-      const statusString = isLoketOpen
-        ? 'Loket Resmi BUKA (05.00–21.00) • Terminal 24 Jam'
-        : 'Terminal 24 Jam Aktif • Loket Buka 05.00 WIB';
-
-      const deskClock = document.getElementById('desktop-wib-clock');
-      const deskStatus = document.getElementById('desktop-loket-status');
-      const mobClock = document.getElementById('mobile-wib-clock');
-      const mobStatus = document.getElementById('mobile-loket-status');
-
-      if (deskClock) deskClock.textContent = clockString;
-      if (deskStatus) deskStatus.textContent = statusString;
-      if (mobClock) mobClock.textContent = `Waktu Lokal: ${clockString}`;
-      if (mobStatus) mobStatus.textContent = statusString;
-    }
-    refreshWibClock();
-    setInterval(refreshWibClock, 1000);
-
-    // -----------------------------------------------------------------------
-    // 4. MOBILE MENU DRAWER & MODAL DESIGN BRIEF
-    // -----------------------------------------------------------------------
-    const btnMobileDrawer = document.getElementById('btn-mobile-drawer');
-    const mobileNavDrawer = document.getElementById('mobile-nav-drawer');
-    const iconHamburger = document.getElementById('icon-hamburger');
-    const iconCloseMenu = document.getElementById('icon-close-menu');
-
-    function setMobileDrawer(open) {
-      mobileNavDrawer.classList.toggle('hidden', !open);
-      iconHamburger.classList.toggle('hidden', open);
-      iconCloseMenu.classList.toggle('hidden', !open);
-      btnMobileDrawer.setAttribute('aria-expanded', String(open));
-    }
-
-    btnMobileDrawer.addEventListener('click', () => {
-      const isOpen = !mobileNavDrawer.classList.contains('hidden');
-      setMobileDrawer(!isOpen);
-    });
-
-    document.querySelectorAll('.mobile-drawer-link').forEach(link => {
-      link.addEventListener('click', () => setMobileDrawer(false));
-    });
-
-    const designBriefModal = document.getElementById('design-brief-modal');
-    const openBriefModal = () => {
-      setMobileDrawer(false);
-      designBriefModal.classList.remove('hidden');
-    };
-    const closeBriefModal = () => designBriefModal.classList.add('hidden');
-
-    document.getElementById('btn-desktop-brief').addEventListener('click', openBriefModal);
-    document.getElementById('btn-mobile-brief').addEventListener('click', openBriefModal);
-    document.getElementById('btn-footer-brief').addEventListener('click', openBriefModal);
-    document.getElementById('btn-close-brief-modal').addEventListener('click', closeBriefModal);
-    designBriefModal.addEventListener('click', (e) => {
-      if (e.target === designBriefModal) closeBriefModal();
-    });
-
-    // -----------------------------------------------------------------------
-    // 5. FILTER, PENCARIAN & RENDER KARTU RUTE / TARIF
-    // -----------------------------------------------------------------------
     let currentCategory = 'ALL';
-    let currentKeyword = '';
-    let currentSort = 'default';
-    let plannedRouteIds = [];
-    let passengerCount = 1;
+    let savedPlans = [
+      { id: 'angkot-05-10', title: 'Angkot Trayek 05 / 10 (Dalam Kota)', price: 6000 },
+      { id: 'akdp-bandung', title: 'PO Primajasa (Kuningan – Bandung)', price: 65000 }
+    ];
 
-    const routesContainer = document.getElementById('routes-cards-container');
-    const routesEmptyBox = document.getElementById('routes-empty-box');
-    const routesCounterText = document.getElementById('routes-counter-text');
-    const routeKeywordInput = document.getElementById('route-keyword-input');
-    const routeSortSelect = document.getElementById('route-sort-select');
-    const btnResetAllRoutes = document.getElementById('btn-reset-all-routes');
+    /* ==========================================================================
+       CLOCK WIB REAL-TIME
+       ========================================================================== */
+    function updateWibClock() {
+      const now = new Date();
+      const options = {
+        timeZone: 'Asia/Jakarta',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      };
+      const timeStr = new Intl.DateTimeFormat('id-ID', options).format(now) + ' WIB';
+      const heroEl = document.getElementById('heroClock');
+      const drawerEl = document.getElementById('drawerClock');
+      if (heroEl) heroEl.textContent = timeStr;
+      if (drawerEl) drawerEl.textContent = 'Terminal Buka 24 Jam • Sekarang: ' + timeStr;
+    }
+    setInterval(updateWibClock, 1000);
+    updateWibClock();
 
-    function formatIdr(num) {
-      return 'Rp' + num.toLocaleString('id-ID');
+    /* ==========================================================================
+       NAVIGATION & SEARCH
+       ========================================================================== */
+    function toggleDrawer() {
+      const drawer = document.getElementById('mobileDrawer');
+      const btn = document.getElementById('menuToggle');
+      const isOpen = drawer.classList.toggle('open');
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     }
 
-    function updateFilterTabsUI() {
-      document.querySelectorAll('.filter-tab-btn').forEach(btn => {
-        const active = btn.dataset.cat === currentCategory;
-        if (active) {
-          btn.className = 'filter-tab-btn touch-btn mobile-full sm:w-auto bg-navy-900 text-white font-heading font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-colors';
-        } else {
-          btn.className = 'filter-tab-btn touch-btn mobile-full sm:w-auto bg-canvas hover:bg-slate-100 text-charcoal border border-slate-200 font-heading font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-colors';
-        }
-      });
+    function applyHeroSearch() {
+      const val = document.getElementById('heroSearchInput').value;
+      document.getElementById('routeSearchInput').value = val;
+      setCategory('ALL', document.querySelector('.tab-btn[data-cat="ALL"]'));
+      document.getElementById('rute').scrollIntoView({ behavior: 'smooth' });
     }
 
-    function renderRoutesList() {
-      const q = currentKeyword.trim().toLowerCase();
-      const hasFilter = currentCategory !== 'ALL' || q !== '' || currentSort !== 'default';
-      btnResetAllRoutes.classList.toggle('hidden', !hasFilter);
+    function quickFilter(keyword) {
+      document.getElementById('heroSearchInput').value = keyword;
+      document.getElementById('routeSearchInput').value = keyword;
+      setCategory('ALL', document.querySelector('.tab-btn[data-cat="ALL"]'));
+      document.getElementById('rute').scrollIntoView({ behavior: 'smooth' });
+    }
 
-      let results = ROUTES_DB.filter(item => {
+    /* ==========================================================================
+       RENDER ROUTES
+       ========================================================================== */
+    function setCategory(cat, btnEl) {
+      currentCategory = cat;
+      document.querySelectorAll('.filter-toolbar .tab-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      renderRoutes();
+    }
+
+    function renderRoutes() {
+      const query = document.getElementById('routeSearchInput').value.toLowerCase().trim();
+      const sortMode = document.getElementById('routeSortSelect').value;
+      const grid = document.getElementById('routesGrid');
+
+      let filtered = ROUTES_DATA.filter(item => {
         const matchCat = currentCategory === 'ALL' || item.category === currentCategory;
-        const textPool = `${item.destination} ${item.corridor} ${item.operators.join(' ')} ${item.keywords}`.toLowerCase();
-        const matchText = q === '' || textPool.includes(q);
-        return matchCat && matchText;
+        const textPool = (item.title + ' ' + item.po + ' ' + item.points + ' ' + item.modaLabel).toLowerCase();
+        const matchQuery = !query || textPool.includes(query);
+        return matchCat && matchQuery;
       });
 
-      if (currentSort === 'fare-asc') {
-        results = [...results].sort((a, b) => a.minFare - b.minFare);
-      } else if (currentSort === 'fare-desc') {
-        results = [...results].sort((a, b) => b.maxFare - a.maxFare);
-      } else if (currentSort === 'name-asc') {
-        results = [...results].sort((a, b) => a.destination.localeCompare(b.destination));
+      if (sortMode === 'cheap') {
+        filtered.sort((a, b) => a.priceNumeric - b.priceNumeric);
+      } else if (sortMode === 'expensive') {
+        filtered.sort((a, b) => b.priceNumeric - a.priceNumeric);
       }
 
-      routesCounterText.textContent = `Menampilkan ${results.length} dari ${ROUTES_DB.length} layanan rute`;
-
-      if (results.length === 0) {
-        routesContainer.innerHTML = '';
-        routesEmptyBox.classList.remove('hidden');
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="route-card" style="grid-column: 1 / -1; text-align: center; padding: 28px;">
+            <h3 style="color: var(--navy-dark); margin-bottom: 6px;">Rute tidak ditemukan</h3>
+            <p style="font-size: 0.88rem; color: var(--text-muted);">Coba kata kunci kota lain seperti <strong>Bandung</strong>, <strong>Jakarta</strong>, <strong>Semarang</strong>, <strong>Surabaya</strong>, atau <strong>Angkot</strong>.</p>
+          </div>
+        `;
         return;
       }
 
-      routesEmptyBox.classList.add('hidden');
-
-      routesContainer.innerHTML = results.map(route => {
-        const isAdded = plannedRouteIds.includes(route.id);
-        const catBadgeStyle = route.category === 'ANGKOT'
-          ? 'bg-gold-500 text-navy-900'
-          : route.category === 'AKDP'
-            ? 'bg-navy-800 text-white'
-            : 'bg-navy-900 text-gold-400';
-
-        return `
-          <article class="bg-surface border border-slate-200 hover:border-navy-800 rounded-2xl p-4 sm:p-6 shadow-2xs flex flex-col justify-between gap-4 transition-colors">
-            <div class="space-y-3">
-              <!-- Header Kartu: Nama Tujuan + Badge + Tarif (Responsif < 480px) -->
-              <div class="route-card-header flex items-start justify-between gap-3">
-                <div class="space-y-2 flex-1">
-                  <div class="flex flex-wrap items-center gap-1.5">
-                    <span class="safe-badge ${catBadgeStyle} font-heading font-bold text-xs px-2.5 py-1 rounded-lg">
-                      ${route.categoryLabel}
-                    </span>
-                    <span class="safe-badge bg-canvas border border-slate-200 text-navy-800 font-semibold text-xs px-2.5 py-1 rounded-lg">
-                      ${route.zoneName}
-                    </span>
-                  </div>
-                  <h3 class="card-title text-navy-900">
-                    ${route.destination}
-                  </h3>
-                </div>
-
-                <div class="route-fare-box bg-canvas border border-slate-200 rounded-xl px-3.5 py-2.5 text-right shrink-0">
-                  <div class="text-[11px] font-bold uppercase text-muted">Estimasi Tarif</div>
-                  <div class="font-heading font-extrabold text-navy-900 text-base sm:text-lg">
-                    ${route.fareText}
-                  </div>
-                </div>
-              </div>
-
-              <!-- Lintasan & Jam Keberangkatan -->
-              <div class="space-y-1.5 text-xs sm:text-sm text-muted">
-                <p><strong class="text-charcoal">Lintasan:</strong> ${route.corridor}</p>
-                <p><strong class="text-charcoal">Jadwal:</strong> ${route.schedule}</p>
-              </div>
-
-              <!-- Daftar PO Bus / Angkot -->
-              <div class="flex flex-wrap gap-1.5 pt-1">
-                ${route.operators.map(op => `
-                  <span class="safe-badge bg-canvas border border-slate-200 text-charcoal font-semibold text-xs px-2.5 py-1 rounded-lg">
-                    ${op}
-                  </span>
-                `).join('')}
-              </div>
+      grid.innerHTML = filtered.map(item => `
+        <article class="route-card">
+          <div>
+            <div class="route-card-top">
+              <span class="moda-badge ${item.badgeClass}">${item.modaLabel}</span>
+              <span class="source-tag">${item.source}</span>
             </div>
-
-            <!-- Tombol Aksi: Menumpuk Vertikal di HP (flex-col sm:flex-row), min-height 44px -->
-            <div class="flex flex-col sm:flex-row gap-2.5 pt-3 border-t border-slate-100">
-              <button
-                type="button"
-                data-add-trip="${route.id}"
-                class="btn-trip-toggle touch-btn flex-1 ${isAdded ? 'bg-navy-900 text-gold-400' : 'bg-gold-500 hover:bg-gold-400 text-navy-900'} font-heading font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-colors"
-              >
-                ${isAdded ? '✓ Tersimpan di Rencana' : '+ Tambah ke Rencana'}
-              </button>
-
-              <button
-                type="button"
-                data-show-zone="${route.zoneId}"
-                class="btn-zone-jump touch-btn flex-1 bg-canvas hover:bg-slate-100 text-navy-900 border border-slate-300 font-heading font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-colors"
-              >
-                Lihat di Denah
-              </button>
+            <h3 class="route-title">${item.title}</h3>
+            <p class="route-po">${item.po}</p>
+            <ul class="route-details">
+              <li><strong>Titik Tujuan:</strong> ${item.points}</li>
+              <li><strong>Jadwal:</strong> ${item.schedule}</li>
+              <li><strong>Catatan:</strong> ${item.note}</li>
+            </ul>
+          </div>
+          <div>
+            <div class="route-price-box" style="margin-bottom: 10px;">
+              <span class="price-label">Estimasi / Tarif Resmi:</span>
+              <span class="price-value">${item.priceDisplay}</span>
             </div>
-          </article>
-        `;
-      }).join('');
+            <div class="route-actions">
+              <button type="button" class="btn-outline" onclick="jumpToZone(${item.zone})">Posisi Zona ${item.zone}</button>
+              <button type="button" class="btn-add-plan" onclick="addToPlan('${item.id}')">+ Rencana</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
 
-      document.querySelectorAll('.btn-trip-toggle').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const id = btn.dataset.addTrip;
-          if (plannedRouteIds.includes(id)) {
-            plannedRouteIds = plannedRouteIds.filter(item => item !== id);
+    /* ==========================================================================
+       INTERACTIVE 6-ZONE MAP
+       ========================================================================== */
+    function selectZone(zoneNum) {
+      const info = ZONES_INFO[zoneNum];
+      if (!info) return;
+
+      document.getElementById('zdBadge').textContent = info.badge;
+      document.getElementById('zdTitle').textContent = info.title;
+      document.getElementById('zdDesc').textContent = info.desc;
+      document.getElementById('zdTip').innerHTML = '<strong>' + info.tip.split(':')[0] + ':</strong>' + info.tip.split(':').slice(1).join(':');
+
+      document.querySelectorAll('.zone-btn').forEach((btn, idx) => {
+        btn.classList.toggle('active', idx + 1 === zoneNum);
+      });
+
+      for (let i = 1; i <= 6; i++) {
+        const rect = document.getElementById('svg-z' + i);
+        if (rect) {
+          if (i === zoneNum) {
+            rect.setAttribute('stroke', '#F59E0B');
+            rect.setAttribute('stroke-width', '4');
           } else {
-            plannedRouteIds.push(id);
+            rect.removeAttribute('stroke');
+            rect.removeAttribute('stroke-width');
           }
-          renderRoutesList();
-          renderTripPlanner();
-        });
-      });
-
-      document.querySelectorAll('.btn-zone-jump').forEach(btn => {
-        btn.addEventListener('click', () => {
-          activateZone(btn.dataset.showZone);
-          document.getElementById('denah-terminal').scrollIntoView({ behavior: 'smooth' });
-        });
-      });
+        }
+      }
     }
 
-    // Event Form Pencari Cepat di Hero
-    document.getElementById('hero-quick-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      currentKeyword = document.getElementById('hero-city-select').value;
-      currentCategory = document.getElementById('hero-category-select').value;
-      routeKeywordInput.value = currentKeyword;
-      updateFilterTabsUI();
-      renderRoutesList();
-      document.getElementById('rute-tarif').scrollIntoView({ behavior: 'smooth' });
-    });
-
-    document.querySelectorAll('.filter-tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        currentCategory = btn.dataset.cat;
-        updateFilterTabsUI();
-        renderRoutesList();
-      });
-    });
-
-    routeKeywordInput.addEventListener('input', (e) => {
-      currentKeyword = e.target.value;
-      renderRoutesList();
-    });
-
-    routeSortSelect.addEventListener('change', (e) => {
-      currentSort = e.target.value;
-      renderRoutesList();
-    });
-
-    const resetRoutesAll = () => {
-      currentCategory = 'ALL';
-      currentKeyword = '';
-      currentSort = 'default';
-      routeKeywordInput.value = '';
-      routeSortSelect.value = 'default';
-      document.getElementById('hero-city-select').value = '';
-      document.getElementById('hero-category-select').value = 'ALL';
-      updateFilterTabsUI();
-      renderRoutesList();
-    };
-
-    btnResetAllRoutes.addEventListener('click', resetRoutesAll);
-    document.getElementById('btn-empty-restore').addEventListener('click', resetRoutesAll);
-
-    // -----------------------------------------------------------------------
-    // 6. DENAH INTERAKTIF 6 ZONA & SIMULASI ALUR
-    // -----------------------------------------------------------------------
-    function activateZone(zId) {
-      const data = ZONES_INFO[zId];
-      if (!data) return;
-
-      document.getElementById('detail-zone-badge').textContent = data.badge;
-      document.getElementById('detail-zone-hours').textContent = data.hours;
-      document.getElementById('detail-zone-title').textContent = data.title;
-      document.getElementById('detail-zone-desc').textContent = data.desc;
-      document.getElementById('detail-zone-guide').textContent = data.guide;
-
-      document.querySelectorAll('.zone-node').forEach(node => {
-        const selected = node.dataset.zone === zId;
-        node.classList.toggle('active-zone', selected);
-        const box = node.querySelector('rect.zone-box');
-        if (box) {
-          box.setAttribute('stroke', selected ? '#FACC15' : '#CBD5E1');
-          box.setAttribute('stroke-width', selected ? '5' : '2.5');
-        }
-      });
-
-      document.querySelectorAll('.zone-select-btn').forEach(btn => {
-        const selected = btn.dataset.zbtn === zId;
-        if (selected) {
-          btn.className = 'zone-select-btn touch-btn bg-navy-900 text-white font-heading font-bold text-xs px-3 py-2 rounded-xl text-center';
-        } else {
-          btn.className = 'zone-select-btn touch-btn bg-surface hover:bg-slate-100 text-charcoal border border-slate-200 font-heading font-bold text-xs px-3 py-2 rounded-xl text-center';
-        }
-      });
-    }
-
-    document.querySelectorAll('.zone-node').forEach(node => {
-      node.addEventListener('click', () => activateZone(node.dataset.zone));
-      node.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          activateZone(node.dataset.zone);
-        }
-      });
-    });
-
-    document.querySelectorAll('.zone-select-btn').forEach(btn => {
-      btn.addEventListener('click', () => activateZone(btn.dataset.zbtn));
-    });
-
-    const overlayBus = document.getElementById('overlay-flow-bus');
-    const overlayAngkot = document.getElementById('overlay-flow-angkot');
-    const btnSimBus = document.getElementById('btn-sim-bus');
-    const btnSimAngkot = document.getElementById('btn-sim-angkot');
-    const btnSimOff = document.getElementById('btn-sim-off');
-    const simStatusPill = document.getElementById('sim-status-pill');
-
-    function setSimulationMode(mode) {
-      overlayBus.classList.toggle('hidden', mode !== 'bus');
-      overlayAngkot.classList.toggle('hidden', mode !== 'angkot');
-      btnSimOff.classList.toggle('hidden', mode === 'none');
-      simStatusPill.classList.toggle('hidden', mode === 'none');
+    function setFlowMode(mode) {
+      const path = document.getElementById('flowPath');
+      const busBtn = document.getElementById('flowBusBtn');
+      const angkotBtn = document.getElementById('flowAngkotBtn');
 
       if (mode === 'bus') {
-        simStatusPill.textContent = 'Alur Bus: Gerbang (1) → Loket (2) → Tunggu (3) → Peron (4)';
-        btnSimBus.className = 'touch-btn mobile-full sm:w-auto bg-navy-900 text-gold-400 border border-navy-900 font-heading font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl gap-2 transition-colors';
-        btnSimAngkot.className = 'touch-btn mobile-full sm:w-auto bg-canvas hover:bg-slate-100 text-navy-900 border border-slate-300 font-heading font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl gap-2 transition-colors';
-        activateZone('3');
-      } else if (mode === 'angkot') {
-        simStatusPill.textContent = 'Alur Angkot: Peron Bus (A) → Pangkalan Angkot Zona 2 (B)';
-        btnSimAngkot.className = 'touch-btn mobile-full sm:w-auto bg-navy-900 text-gold-400 border border-navy-900 font-heading font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl gap-2 transition-colors';
-        btnSimBus.className = 'touch-btn mobile-full sm:w-auto bg-canvas hover:bg-slate-100 text-navy-900 border border-slate-300 font-heading font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl gap-2 transition-colors';
-        activateZone('2');
+        busBtn.classList.add('active');
+        angkotBtn.classList.remove('active');
+        path.setAttribute('d', 'M 111 210 L 111 196 L 320 196 L 320 210 M 320 196 L 161 196 L 161 186 M 300 152 L 325 152 M 470 118 L 470 94');
+        selectZone(3);
       } else {
-        btnSimBus.className = 'touch-btn mobile-full sm:w-auto bg-canvas hover:bg-slate-100 text-navy-900 border border-slate-300 font-heading font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl gap-2 transition-colors';
-        btnSimAngkot.className = 'touch-btn mobile-full sm:w-auto bg-canvas hover:bg-slate-100 text-navy-900 border border-slate-300 font-heading font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl gap-2 transition-colors';
+        angkotBtn.classList.add('active');
+        busBtn.classList.remove('active');
+        path.setAttribute('d', 'M 470 94 L 470 118 M 470 186 L 470 198 L 528 198 L 528 210');
+        selectZone(6);
       }
     }
 
-    btnSimBus.addEventListener('click', () => setSimulationMode('bus'));
-    btnSimAngkot.addEventListener('click', () => setSimulationMode('angkot'));
-    btnSimOff.addEventListener('click', () => setSimulationMode('none'));
+    function jumpToZone(zoneNum) {
+      selectZone(zoneNum);
+      document.getElementById('denah').scrollIntoView({ behavior: 'smooth' });
+    }
 
-    // -----------------------------------------------------------------------
-    // 7. PENYUSUN RENCANA PERJALANAN (TRIP PLANNER)
-    // -----------------------------------------------------------------------
-    const tripPlannerList = document.getElementById('trip-planner-list');
-    const tripTotalEstimate = document.getElementById('trip-total-estimate');
-    const paxCountLabel = document.getElementById('pax-count-label');
-    const desktopPlannerBadge = document.getElementById('desktop-planner-badge');
-    const mobilePlannerBadge = document.getElementById('mobile-planner-badge');
+    /* ==========================================================================
+       TRIP PLANNER
+       ========================================================================== */
+    function formatRupiah(num) {
+      return 'Rp ' + num.toLocaleString('id-ID');
+    }
 
-    function renderTripPlanner() {
-      const countStr = String(plannedRouteIds.length);
-      if (desktopPlannerBadge) desktopPlannerBadge.textContent = countStr;
-      if (mobilePlannerBadge) mobilePlannerBadge.textContent = countStr;
-      paxCountLabel.textContent = `${passengerCount} Orang`;
+    function addToPlan(routeId) {
+      const found = ROUTES_DATA.find(r => r.id === routeId);
+      if (!found) return;
+      savedPlans.push({
+        id: found.id,
+        title: found.title + ' (' + found.po.split('(')[0].trim() + ')',
+        price: found.priceNumeric
+      });
+      renderPlan();
+      showToast('Ditambahkan ke Rencana Perjalanan!');
+    }
 
-      if (plannedRouteIds.length === 0) {
-        tripPlannerList.innerHTML = `
-          <div class="bg-canvas border border-slate-200 rounded-xl p-5 text-center space-y-1.5">
-            <div class="font-heading font-bold text-navy-900 text-sm sm:text-base">
-              Belum Ada Rute yang Dipilih
-            </div>
-            <p class="text-xs sm:text-sm text-muted">
-              Tekan tombol <strong>"+ Tambah ke Rencana"</strong> pada daftar rute di atas untuk menghitung perkiraan total ongkos perjalanan Anda.
-            </p>
-          </div>
-        `;
-        tripTotalEstimate.textContent = 'Rp 0';
+    function removePlan(index) {
+      savedPlans.splice(index, 1);
+      renderPlan();
+    }
+
+    function clearPlan() {
+      savedPlans = [];
+      renderPlan();
+    }
+
+    function renderPlan() {
+      const listEl = document.getElementById('planList');
+      const pax = Math.max(1, parseInt(document.getElementById('paxInput').value, 10) || 1);
+
+      if (savedPlans.length === 0) {
+        listEl.innerHTML = '<li class="plan-item" style="color: var(--text-muted); font-size: 0.86rem;">Belum ada rute dipilih. Klik tombol <strong>+ Rencana</strong> pada daftar rute di atas.</li>';
+        document.getElementById('totalPlanPrice').textContent = 'Rp 0';
         return;
       }
 
-      let sumMin = 0;
-      let sumMax = 0;
-
-      tripPlannerList.innerHTML = plannedRouteIds.map((id, idx) => {
-        const item = ROUTES_DB.find(r => r.id === id);
-        if (!item) return '';
-        sumMin += item.minFare * passengerCount;
-        sumMax += item.maxFare * passengerCount;
-
+      let subtotal = 0;
+      listEl.innerHTML = savedPlans.map((item, idx) => {
+        subtotal += item.price;
         return `
-          <div class="bg-canvas border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="space-y-1">
-              <div class="flex flex-wrap items-center gap-1.5">
-                <span class="safe-badge bg-navy-900 text-gold-400 font-bold text-xs px-2.5 py-0.5 rounded-md">
-                  Tahap ${idx + 1} &bull; ${item.categoryLabel}
-                </span>
-                <span class="text-xs font-semibold text-muted">${item.zoneName}</span>
-              </div>
-              <div class="font-heading font-bold text-navy-900 text-sm sm:text-base">
-                ${item.destination}
-              </div>
+          <li class="plan-item">
+            <div style="min-width: 0;">
+              <strong style="display: block; font-size: 0.9rem; color: var(--navy-dark);">${item.title}</strong>
+              <span style="font-size: 0.8rem; color: var(--text-muted);">${formatRupiah(item.price)} / orang</span>
             </div>
-
-            <div class="flex items-center justify-between sm:justify-end gap-3 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-200">
-              <div class="font-heading font-extrabold text-navy-900 text-sm sm:text-base">
-                ${formatIdr(item.minFare * passengerCount)} – ${formatIdr(item.maxFare * passengerCount)}
-              </div>
-              <button
-                type="button"
-                data-del-trip="${item.id}"
-                class="btn-del-trip touch-btn bg-surface hover:bg-slate-200 border border-slate-300 text-charcoal font-bold text-xs px-3 py-2 rounded-xl"
-              >
-                Hapus
-              </button>
-            </div>
-          </div>
+            <button type="button" class="btn-remove" onclick="removePlan(${idx})">Hapus</button>
+          </li>
         `;
       }).join('');
 
-      tripTotalEstimate.textContent = `${formatIdr(sumMin)} – ${formatIdr(sumMax)}`;
-
-      document.querySelectorAll('.btn-del-trip').forEach(btn => {
-        btn.addEventListener('click', () => {
-          plannedRouteIds = plannedRouteIds.filter(id => id !== btn.dataset.delTrip);
-          renderRoutesList();
-          renderTripPlanner();
-        });
-      });
+      document.getElementById('totalPlanPrice').textContent = formatRupiah(subtotal * pax) + ' (' + pax + ' org)';
     }
 
-    document.getElementById('btn-pax-decrease').addEventListener('click', () => {
-      if (passengerCount > 1) {
-        passengerCount--;
-        renderTripPlanner();
+    function copyPlanSummary() {
+      const pax = Math.max(1, parseInt(document.getElementById('paxInput').value, 10) || 1);
+      if (savedPlans.length === 0) {
+        showToast('Pilih minimal 1 rute terlebih dahulu.');
+        return;
       }
-    });
-
-    document.getElementById('btn-pax-increase').addEventListener('click', () => {
-      if (passengerCount < 20) {
-        passengerCount++;
-        renderTripPlanner();
-      }
-    });
-
-    document.getElementById('btn-clear-trip').addEventListener('click', () => {
-      plannedRouteIds = [];
-      renderRoutesList();
-      renderTripPlanner();
-    });
-
-    function copyTextToClipboard(text, callback) {
-      const el = document.createElement('textarea');
-      el.value = text;
-      el.style.position = 'fixed';
-      el.style.opacity = '0';
-      document.body.appendChild(el);
-      el.select();
-      try {
-        document.execCommand('copy');
-        if (callback) callback();
-      } catch (err) {}
-      document.body.removeChild(el);
+      let total = 0;
+      const lines = savedPlans.map((p, i) => {
+        total += p.price;
+        return `${i + 1}. ${p.title} - ${formatRupiah(p.price)}/org`;
+      });
+      const text = `Rencana Perjalanan Terminal Tipe A Kertawangunan (Ancaran):\n${lines.join('\n')}\nJumlah Penumpang: ${pax} orang\nEstimasi Total: ${formatRupiah(total * pax)}`;
+      copyTextToClipboard(text, 'Ringkasan perjalanan berhasil disalin!');
     }
 
-    document.getElementById('btn-copy-trip').addEventListener('click', () => {
-      if (plannedRouteIds.length === 0) return;
-      const summary = [
-        `RENCANA PERJALANAN TERMINAL ANCARAN (${passengerCount} Orang)`,
-        ...plannedRouteIds.map((id, index) => {
-          const r = ROUTES_DB.find(x => x.id === id);
-          return `${index + 1}. ${r.destination} (${r.fareText}/org) - ${r.zoneName}`;
-        }),
-        `Total Estimasi Biaya: ${tripTotalEstimate.textContent}`
-      ].join('\n');
+    function copyAddress() {
+      const addr = 'Terminal Tipe A Kertawangunan (Terminal Ancaran), Jl. Mochamad Yamin No. 48, Desa Kertawangunan, Kec. Sindangagung, Kabupaten Kuningan, Jawa Barat 45573';
+      copyTextToClipboard(addr, 'Alamat lengkap terminal berhasil disalin!');
+    }
 
-      copyTextToClipboard(summary, () => {
-        const fb = document.getElementById('trip-copy-feedback');
-        fb.classList.remove('hidden');
-        setTimeout(() => fb.classList.add('hidden'), 4000);
-      });
-    });
+    function copyTextToClipboard(text, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+      } else {
+        fallbackCopy(text, msg);
+      }
+    }
 
-    // -----------------------------------------------------------------------
-    // 8. SALIN ALAMAT RESMI TERMINAL
-    // -----------------------------------------------------------------------
-    document.getElementById('btn-copy-full-address').addEventListener('click', () => {
-      const addr = document.getElementById('official-terminal-address').innerText.trim();
-      copyTextToClipboard(addr, () => {
-        const fb = document.getElementById('address-copy-feedback');
-        fb.classList.remove('hidden');
-        setTimeout(() => fb.classList.add('hidden'), 4000);
-      });
-    });
+    function fallbackCopy(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(msg);
+    }
 
-    // Inisialisasi Halaman
-    renderRoutesList();
-    renderTripPlanner();
+    function showToast(msg) {
+      const t = document.getElementById('toastMsg');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
+        t.style.display = 'none';
+      }, 2800);
+    }
+
+    function openBriefModal() {
+      document.getElementById('briefModal').classList.add('open');
+    }
+
+    function closeBriefModal() {
+      document.getElementById('briefModal').classList.remove('open');
+    }
+
+    // Initialize
+    renderRoutes();
+    renderPlan();
   </script>
 </body>
 </html>
